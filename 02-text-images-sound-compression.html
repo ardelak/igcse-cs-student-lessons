@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 | Text, images, sound and compression</title>
+<style>
+:root{--ink:#17223b;--soft:#4b5670;--paper:#f3f1e7;--card:#fff;--amber:#a76813;--deep:#80510c;--wash:#f7ecd5;--rule:#d8d1bc;--green:#285b3b;--gw:#e1eee6;--red:#873326;--rw:#f5e1dc;--shadow:0 2px 16px rgba(23,34,59,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}body{margin:0;background:var(--paper) radial-gradient(circle at 1px 1px,rgba(23,34,59,.05) 1px,transparent 0) 0 0/22px 22px;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}h1,h2,h3{font-family:Georgia,serif;line-height:1.2}h1,h2,h3,p{margin-top:0}a{color:#684007}a:focus-visible,summary:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #a76813;outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;padding:.65rem 1rem;background:rgba(243,241,231,.97);border-bottom:1px solid var(--rule);font-weight:700;font-size:.88rem}.wrap{max-width:920px;margin:auto;padding:0 1.25rem 4rem}.hero{text-align:center;padding:2.5rem 0 1.1rem}.hero h1{font-size:clamp(2rem,6vw,3rem);font-style:italic;font-weight:500;margin:.8rem 0}.hero p,.sub{color:var(--soft)}.stamp{width:105px;height:105px;border:2px dashed var(--amber);border-radius:50%;display:grid;place-items:center;margin:auto;color:var(--deep);font:bold .73rem/1.4 Consolas,monospace;transform:rotate(-4deg)}
+.panel,.card{background:var(--card);border:1px solid var(--rule);border-radius:9px;box-shadow:var(--shadow);padding:1.2rem 1.4rem;margin:1rem 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.5rem 0 2rem}.grid a{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.55rem;text-align:center;text-decoration:none;color:var(--ink);font-size:.84rem;font-weight:700}.grid a:hover{border-color:var(--amber)}.grid b{display:block;color:var(--deep);font:.7rem Consolas,monospace}.card{position:relative;margin:0 0 2rem;scroll-margin-top:4.5rem}.card h2{font-size:1.6rem;margin-bottom:.3rem}.card h3{margin:1.2rem 0 .4rem}.kicker{color:var(--deep);font:bold .7rem Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}.sub{font-style:italic}
+.note,.task{border-radius:6px;padding:.8rem 1rem;margin:1rem 0}.note{border:1px solid #e2c98a;background:var(--wash)}.note strong,.task>strong{display:block;font:bold .72rem Consolas,monospace;color:var(--deep);text-transform:uppercase;margin-bottom:.25rem}.note.good{background:var(--gw);border-color:#b9d8c5}.note.good strong{color:var(--green)}.note.warn{background:var(--rw);border-color:#e3b6ac}.note.warn strong{color:var(--red)}.task{background:#fcfbf7;border:1px solid var(--rule);border-left:4px solid var(--amber)}
+code,pre{font-family:Consolas,"Courier New",monospace}code{background:#eee9dc;padding:.08rem .25rem;border-radius:3px}pre{overflow-x:auto;background:#182332;color:#e3f4e9;border-radius:6px;padding:.8rem 1rem;font-size:.9rem;line-height:1.5}pre code{background:none;color:inherit;padding:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.93rem}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule)}th{color:var(--soft)}ol,ul{padding-left:1.5rem}li{margin:.25rem 0}label{display:block;font-weight:700;font-size:.9rem;margin:.75rem 0 .25rem}textarea{width:100%;min-height:5rem;resize:vertical;border:1px solid #a9a18f;border-radius:5px;padding:.65rem;font:inherit;color:var(--ink);background:#fff}details{border:1px solid var(--rule);border-radius:6px;padding:.6rem .8rem;margin:.8rem 0;background:#faf8f2}summary{cursor:pointer;color:var(--deep);font-weight:700}details[open] summary{margin-bottom:.65rem}details> :last-child{margin-bottom:0}.small{font-size:.88rem;color:var(--soft)}.button{border:1px solid var(--amber);border-radius:6px;background:var(--wash);color:var(--deep);padding:.55rem .8rem;font:inherit;font-weight:700;cursor:pointer}.footer{text-align:center;color:var(--soft);margin-top:2rem}
+@media(max-width:650px){.top{position:static}.grid{grid-template-columns:repeat(2,1fr)}.panel,.card{padding:1rem}.wrap{padding-left:.8rem;padding-right:.8rem}}
+@media print{body{background:#fff;font-size:11pt}.top,.grid,.button{display:none}.wrap{max-width:none;padding:0}.panel,.card{box-shadow:none;break-inside:avoid}a{color:inherit}textarea{min-height:3rem}details:not([open])>*:not(summary){display:none}}
+</style>
+</head>
+<body>
+<div class="top">CAMBRIDGE IGCSE 0478 &middot; LESSON 02</div>
+<main class="wrap">
+<header class="hero">
+  <div class="stamp">LESSON 02</div>
+  <h1>From pixels to sound</h1>
+  <p>Text &middot; images &middot; audio &middot; compression</p>
+</header>
+
+<section class="panel" aria-labelledby="start-heading">
+  <h2 id="start-heading">Today&rsquo;s route</h2>
+  <p>Review last lesson, explore how media becomes binary, then practise file-size calculations and compression choices. Show your working; do not use a calculator.</p>
+  <ul>
+    <li>Explain how text, images and sound are represented as data.</li>
+    <li>Calculate uncompressed image and sound sizes, using the units requested.</li>
+    <li>Compare lossy and lossless compression and justify a choice.</li>
+  </ul>
+  <p class="small"><strong>90-minute lesson:</strong> 10 minutes for homework and retrieval, 55 minutes for teaching and guided practice, 20 minutes for the independent exit check, and 5 minutes to agree homework.</p>
+</section>
+
+<nav class="grid" aria-label="Lesson sections">
+  <a href="#recall"><b>01</b>Recall</a>
+  <a href="#text"><b>02</b>Text</a>
+  <a href="#storage"><b>03</b>Storage units</a>
+  <a href="#images"><b>04</b>Images</a>
+  <a href="#sound"><b>05</b>Sound</a>
+  <a href="#compression"><b>06</b>Compression</a>
+  <a href="#exit"><b>07</b>Exit check</a>
+  <a href="#homework"><b>08</b>Homework</a>
+</nav>
+
+<section class="card" id="recall">
+  <div class="kicker">01 &middot; Retrieval</div>
+  <h2>Bring binary back</h2>
+  <p class="sub">Check last lesson&rsquo;s homework, then try these without notes.</p>
+  <div class="task">
+    <strong>Three quick questions</strong>
+    <ol>
+      <li>Convert <code>10101100</code><sub>2</sub> to denary.</li>
+      <li>Convert <code>5D</code><sub>16</sub> to 8-bit binary.</li>
+      <li>Convert <code>11010110</code><sub>2</sub> to hexadecimal. Which direction do you group the bits?</li>
+    </ol>
+    <label for="recall-work">Your answers and working</label><textarea id="recall-work" rows="4"></textarea>
+    <details><summary>Reveal recall answers</summary>
+      <ol><li><b>172</b> = 128 + 32 + 8 + 4.</li><li><b><code>01011101</code></b>: 5 = <code>0101</code>, D = <code>1101</code>.</li><li><b><code>D6</code></b><sub>16</sub>. Group into fours from the right: <code>1101 0110</code>.</li></ol>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="text">
+  <div class="kicker">02 &middot; Characters</div>
+  <h2>Text becomes numbers</h2>
+  <p>A character set assigns numeric values to characters; those values are represented in binary. For example, ASCII assigns the capital letter <b>A</b> the value 65, represented as <code>01000001</code> in an 8-bit byte.</p>
+  <p>ASCII has a limited set of characters. Unicode supports a much wider range, including characters from many languages and emoji. An encoding such as UTF-8 represents Unicode characters as bytes; UTF-8 uses a variable number of bytes per character.</p>
+  <div class="note"><strong>Think about context</strong>A larger repertoire of characters needs enough possible codes. Do not assume every character in a text file uses the same number of bytes unless the question tells you so.</div>
+  <div class="task"><strong>Try it</strong>Why might a messaging app need Unicode rather than ASCII alone?
+    <label for="text-work">Your explanation</label><textarea id="text-work" rows="3"></textarea>
+    <details><summary>Reveal a possible answer</summary><p>Unicode can represent a wider range of characters, such as letters from different languages and emoji, that basic ASCII cannot represent.</p></details>
+  </div>
+</section>
+
+<section class="card" id="storage">
+  <div class="kicker">03 &middot; Units</div>
+  <h2>Count the bits, then convert</h2>
+  <p>A <b>bit</b> is one binary digit. A <b>nibble</b> is 4 bits; a <b>byte</b> is 8 bits.</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Unit</th><th scope="col">Equivalent</th></tr></thead><tbody>
+    <tr><td>1 kibibyte (KiB)</td><td>1,024 bytes</td></tr>
+    <tr><td>1 mebibyte (MiB)</td><td>1,024 KiB</td></tr>
+    <tr><td>1 gibibyte (GiB)</td><td>1,024 MiB</td></tr>
+    <tr><td>1 TiB, PiB or EiB</td><td>1,024 of the preceding unit: GiB, TiB or PiB respectively</td></tr>
+  </tbody></table></div>
+  <p>For example, 16,384 bits &divide; 8 = 2,048 bytes; 2,048 &divide; 1,024 = <b>2 KiB</b>. Follow the units specified by the question.</p>
+  <div class="note warn"><strong>Avoid a common slip</strong>Divide by 8 when converting bits to bytes, then by 1,024 when converting bytes to KiB. Do not divide by 1,024 while the answer is still in bits.</div>
+  <div class="task"><strong>Try it</strong>Convert 32,768 bits to bytes and then to KiB.
+    <label for="units-work">Your working</label><textarea id="units-work" rows="3"></textarea>
+    <details><summary>Reveal answer</summary><p>32,768 &divide; 8 = <b>4,096 bytes</b>; 4,096 &divide; 1,024 = <b>4 KiB</b>.</p></details>
+  </div>
+</section>
+
+<section class="card" id="images">
+  <div class="kicker">04 &middot; Images</div>
+  <h2>Pictures as pixels</h2>
+  <p>A bitmap image is made of pixels. Its resolution gives the number of pixels; its colour depth is the number of bits used to represent each pixel&rsquo;s colour. With <i>n</i> bits, up to 2<sup>n</sup> colours can be represented.</p>
+  <p>More pixels can show finer detail; greater colour depth allows more possible colours. Increasing either increases the uncompressed pixel data when the other stays fixed.</p>
+  <div class="note good"><strong>Image size in bits</strong>Width in pixels &times; height in pixels &times; colour depth in bits per pixel.</div>
+  <p>Example: an uncompressed <b>128 &times; 64</b> image at <b>8 bits per pixel</b>, ignoring metadata:</p>
+<pre><code>128 &times; 64 &times; 8 = 65,536 bits
+65,536 &divide; 8   = 8,192 bytes
+8,192 &divide; 1,024 = 8 KiB</code></pre>
+  <div class="task"><strong>Try it</strong>An uncompressed 64 &times; 64 image uses 4 bits per pixel. Ignore metadata. Find its size in bytes and the maximum number of colours.
+    <label for="images-work">Your working</label><textarea id="images-work" rows="4"></textarea>
+    <details><summary>Reveal answer</summary><p>64 &times; 64 &times; 4 = 16,384 bits; &divide; 8 = <b>2,048 bytes</b>. Four bits can represent 2<sup>4</sup> = <b>16 colours</b>.</p></details>
+  </div>
+</section>
+
+<section class="card" id="sound">
+  <div class="kicker">05 &middot; Audio</div>
+  <h2>Capture a sound wave</h2>
+  <p>Sound varies continuously. To represent it digitally, the signal is sampled at regular intervals. The <b>sample rate</b> is the number of samples per second, measured in hertz (Hz); the <b>sample resolution</b> is the number of bits used for each sample.</p>
+  <p>A higher sample rate captures more measurements per second; a higher sample resolution allows more possible values per measurement. Either can improve accuracy and increases uncompressed file size when other settings stay the same.</p>
+  <div class="note good"><strong>Sound size in bits</strong>Sample rate &times; sample resolution &times; duration in seconds &times; number of channels. Use 1 channel for mono; multiply by 2 for stereo when both channels use the stated settings.</div>
+  <p>Example: <b>mono</b>, 8,192 samples/second, 8 bits/sample, 2 seconds; uncompressed, ignoring metadata:</p>
+<pre><code>8,192 &times; 8 &times; 2 &times; 1 = 131,072 bits
+131,072 &divide; 8         = 16,384 bytes
+16,384 &divide; 1,024      = 16 KiB</code></pre>
+  <div class="task"><strong>Try it</strong>A mono recording uses 4,096 samples/second and 8 bits/sample for 3 seconds. Find its uncompressed size in KiB, ignoring metadata.
+    <label for="sound-work">Your working</label><textarea id="sound-work" rows="4"></textarea>
+    <details><summary>Reveal answer</summary><p>4,096 &times; 8 &times; 3 = 98,304 bits; &divide; 8 = 12,288 bytes; &divide; 1,024 = <b>12 KiB</b>.</p></details>
+  </div>
+</section>
+
+<section class="card" id="compression">
+  <div class="kicker">06 &middot; Making files smaller</div>
+  <h2>Compression and trade-offs</h2>
+  <p>Compression reduces the amount of data stored or sent, which can save storage and reduce transmission time or bandwidth needs.</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">What happens?</th><th scope="col">Suitable example</th></tr></thead><tbody>
+    <tr><td><b>Lossless</b></td><td>The original data can be reconstructed exactly.</td><td>A program or a document where every byte matters.</td></tr>
+    <tr><td><b>Lossy</b></td><td>Some data is permanently discarded; the original cannot be exactly reconstructed.</td><td>A photograph where some loss of detail is acceptable.</td></tr>
+  </tbody></table></div>
+  <h3>A lossless example: run-length encoding</h3>
+  <p>Store repeated values as count-and-value pairs. For example, <code>A A A A B B A</code> becomes <code>(4,A) (2,B) (1,A)</code>. The pairs reconstruct the original sequence exactly. RLE is useful when there are long runs; it does not necessarily reduce every file.</p>
+  <div class="task"><strong>Try it</strong>Encode <code>W W W B B W W W W</code> using count-and-value pairs. Would you use lossy compression for executable program code? Explain.
+    <label for="compression-work">Your answers</label><textarea id="compression-work" rows="4"></textarea>
+    <details><summary>Reveal answers</summary><p><b><code>(3,W) (2,B) (4,W)</code></b>. Use lossless rather than lossy for executable code: changes to its bytes could prevent the original program from being reconstructed or running correctly.</p></details>
+  </div>
+</section>
+
+<section class="card" id="exit">
+  <div class="kicker">07 &middot; Independent check</div>
+  <h2>Apply what you know</h2>
+  <p>Close earlier answers. Work without notes or a calculator. Ignore metadata and compression in calculations; show the conversion to the requested units.</p>
+  <div class="task"><strong>Exit check &middot; 3 questions</strong>
+    <ol>
+      <li>An uncompressed image is 256 &times; 128 pixels at 8 bits per pixel. Find its size in KiB.</li>
+      <li>An uncompressed mono recording uses 4,096 samples/second, 8 bits/sample and lasts 2 seconds. Find its size in KiB.</li>
+      <li>You must send a photograph over a slow connection and some loss of detail is acceptable. Choose lossy or lossless compression and justify your choice.</li>
+    </ol>
+    <label for="exit-work">Your answers and working</label><textarea id="exit-work" rows="7"></textarea>
+    <details><summary>Reveal exit answers and next step</summary>
+      <ol><li>256 &times; 128 &times; 8 = 262,144 bits = 32,768 bytes = <b>32 KiB</b>.</li><li>4,096 &times; 8 &times; 2 &times; 1 = 65,536 bits = 8,192 bytes = <b>8 KiB</b>.</li><li><b>Lossy</b> is a reasonable choice: removing some image data can reduce the file size and transmission time, at the cost of irreversible loss of detail. Lossless is also justified if exact reconstruction is required.</li></ol>
+      <p>Give yourself one point for each complete answer, including working or justification. Record your score out of 3 and review errors with your tutor. Aim for at least 80% on a later check as well; this is a working target, not a grade boundary.</p>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="homework">
+  <div class="kicker">08 &middot; After the lesson</div>
+  <h2>Homework: practise and retrieve</h2>
+  <p>Complete four media questions and three number conversions. Show your working without a calculator. Agree a deadline and how to submit with your tutor.</p>
+  <div class="task"><strong>Media &middot; 4 questions</strong>
+    <ol>
+      <li>Find the size in KiB of an uncompressed 64 &times; 64 image at 8 bits per pixel, ignoring metadata.</li>
+      <li>Find the size in KiB of an uncompressed mono recording at 8,192 samples/second and 16 bits/sample for 1 second, ignoring metadata.</li>
+      <li>A 32 &times; 32 uncompressed image changes from 4 to 8 bits per pixel. Find its size in bytes before and after, ignoring metadata.</li>
+      <li>Choose a compression method for a program file that must be restored exactly, and explain why.</li>
+    </ol>
+  </div>
+  <div class="task"><strong>Number systems &middot; 3 questions</strong>
+    <ol>
+      <li>Convert <code>01011101</code><sub>2</sub> to denary.</li>
+      <li>Convert <code>B6</code><sub>16</sub> to 8-bit binary.</li>
+      <li>Convert <code>11101001</code><sub>2</sub> to hexadecimal.</li>
+    </ol>
+  </div>
+  <label for="homework-work">Homework answers, working and agreed deadline</label><textarea id="homework-work" rows="9"></textarea>
+  <details><summary>Reveal homework answers after attempting</summary>
+    <ol><li><b>4 KiB</b>: 64 &times; 64 &times; 8 = 32,768 bits = 4,096 bytes.</li><li><b>16 KiB</b>: 8,192 &times; 16 &times; 1 = 131,072 bits = 16,384 bytes.</li><li><b>512 bytes</b> at 4 bits per pixel; <b>1,024 bytes</b> at 8 bits per pixel.</li><li><b>Lossless</b>: it allows the original program data to be reconstructed exactly.</li><li><b>93</b> = 64 + 16 + 8 + 4 + 1.</li><li><b><code>10110110</code></b>.</li><li><b><code>E9</code></b><sub>16</sub>: <code>1110 1001</code>.</li></ol>
+  </details>
+</section>
+
+<footer class="footer"><p>Next lesson: data transmission and error detection.</p></footer>
+<section class="panel" aria-label="Keep your work">
+  <div class="note warn"><strong>Keep your work</strong>Typed answers are not saved or sent anywhere. Copy your work or print the page before closing or reloading it. Use the paper version if you prefer.</div>
+  <button class="button" type="button" onclick="window.print()">Print lesson / save as PDF</button>
+</section>
+</main>
+</body>
+</html>

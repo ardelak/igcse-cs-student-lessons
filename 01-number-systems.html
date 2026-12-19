@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 | Number systems and baseline</title>
+<style>
+:root{--ink:#17223b;--soft:#4b5670;--paper:#f3f1e7;--card:#fff;--amber:#a76813;--deep:#80510c;--wash:#f7ecd5;--rule:#d8d1bc;--green:#285b3b;--gw:#e1eee6;--red:#873326;--rw:#f5e1dc;--shadow:0 2px 16px rgba(23,34,59,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}body{margin:0;background:var(--paper) radial-gradient(circle at 1px 1px,rgba(23,34,59,.05) 1px,transparent 0) 0 0/22px 22px;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}h1,h2,h3{font-family:Georgia,serif;line-height:1.2}h1,h2,h3,p{margin-top:0}a{color:#684007}a:focus-visible,summary:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #a76813;outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;padding:.65rem 1rem;background:rgba(243,241,231,.97);border-bottom:1px solid var(--rule);font-weight:700;font-size:.88rem}.wrap{max-width:920px;margin:auto;padding:0 1.25rem 4rem}.hero{text-align:center;padding:2.5rem 0 1.1rem}.hero h1{font-size:clamp(2rem,6vw,3rem);font-style:italic;font-weight:500;margin:.8rem 0}.hero p,.sub{color:var(--soft)}.stamp{width:105px;height:105px;border:2px dashed var(--amber);border-radius:50%;display:grid;place-items:center;margin:auto;color:var(--deep);font:bold .73rem/1.4 Consolas,monospace;transform:rotate(-4deg)}
+.panel,.card{background:var(--card);border:1px solid var(--rule);border-radius:9px;box-shadow:var(--shadow);padding:1.2rem 1.4rem;margin:1rem 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.5rem 0 2rem}.grid a{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.55rem;text-align:center;text-decoration:none;color:var(--ink);font-size:.84rem;font-weight:700}.grid a:hover{border-color:var(--amber)}.grid b{display:block;color:var(--deep);font:.7rem Consolas,monospace}.card{position:relative;margin:0 0 2rem;scroll-margin-top:4.5rem}.card h2{font-size:1.6rem;margin-bottom:.3rem}.card h3{margin:1.2rem 0 .4rem}.kicker{color:var(--deep);font:bold .7rem Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}.sub{font-style:italic}
+.note,.task{border-radius:6px;padding:.8rem 1rem;margin:1rem 0}.note{border:1px solid #e2c98a;background:var(--wash)}.note strong,.task>strong{display:block;font:bold .72rem Consolas,monospace;color:var(--deep);text-transform:uppercase;margin-bottom:.25rem}.note.good{background:var(--gw);border-color:#b9d8c5}.note.good strong{color:var(--green)}.note.warn{background:var(--rw);border-color:#e3b6ac}.note.warn strong{color:var(--red)}.task{background:#fcfbf7;border:1px solid var(--rule);border-left:4px solid var(--amber)}
+code,pre{font-family:Consolas,"Courier New",monospace}code{background:#eee9dc;padding:.08rem .25rem;border-radius:3px}pre{overflow-x:auto;background:#182332;color:#e3f4e9;border-radius:6px;padding:.8rem 1rem;font-size:.9rem;line-height:1.5}pre code{background:none;color:inherit;padding:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.93rem}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule)}th{color:var(--soft)}ol,ul{padding-left:1.5rem}li{margin:.25rem 0}label{display:block;font-weight:700;font-size:.9rem;margin:.75rem 0 .25rem}textarea{width:100%;min-height:5rem;resize:vertical;border:1px solid #a9a18f;border-radius:5px;padding:.65rem;font:inherit;color:var(--ink);background:#fff}details{border:1px solid var(--rule);border-radius:6px;padding:.6rem .8rem;margin:.8rem 0;background:#faf8f2}summary{cursor:pointer;color:var(--deep);font-weight:700}details[open] summary{margin-bottom:.65rem}details> :last-child{margin-bottom:0}.small{font-size:.88rem;color:var(--soft)}.button{border:1px solid var(--amber);border-radius:6px;background:var(--wash);color:var(--deep);padding:.55rem .8rem;font:inherit;font-weight:700;cursor:pointer}.footer{text-align:center;color:var(--soft);margin-top:2rem}
+@media(max-width:650px){.top{position:static}.grid{grid-template-columns:repeat(2,1fr)}.panel,.card{padding:1rem}.wrap{padding-left:.8rem;padding-right:.8rem}}
+@media print{body{background:#fff;font-size:11pt}.top,.grid,.button{display:none}.wrap{max-width:none;padding:0}.panel,.card{box-shadow:none;break-inside:avoid}a{color:inherit}textarea{min-height:3rem}details:not([open])>*:not(summary){display:none}}
+</style>
+</head>
+<body>
+<div class="top">CAMBRIDGE IGCSE 0478 &middot; LESSON 01</div>
+<main class="wrap">
+<header class="hero">
+  <div class="stamp">LESSON 01</div>
+  <h1>Think in numbers</h1>
+  <p>Baseline check &middot; binary &middot; hexadecimal &middot; 8-bit operations</p>
+</header>
+
+<section class="panel" aria-labelledby="start-heading">
+  <h2 id="start-heading">Today&rsquo;s route</h2>
+  <p>First find out what you remember, then repair gaps and finish with an independent check. Work on paper or type below; show your working and do not use a calculator.</p>
+  <ul>
+    <li>Convert positive integers between denary, binary and hexadecimal.</li>
+    <li>Add and shift 8-bit binary values, explaining what happens when bits are lost.</li>
+    <li>Represent and interpret signed 8-bit two&rsquo;s complement values.</li>
+  </ul>
+  <p class="small"><strong>90-minute lesson:</strong> 15 minutes for the baseline, 55 minutes for worked examples and guided practice, 15 minutes for the five-question exit check, and 5 minutes to agree homework.</p>
+</section>
+
+<nav class="grid" aria-label="Lesson sections">
+  <a href="#baseline"><b>01</b>Baseline</a>
+  <a href="#place-value"><b>02</b>Place value</a>
+  <a href="#hex"><b>03</b>Hexadecimal</a>
+  <a href="#addition"><b>04</b>Addition</a>
+  <a href="#shifts"><b>05</b>Logical shifts</a>
+  <a href="#signed"><b>06</b>Two&rsquo;s complement</a>
+  <a href="#exit"><b>07</b>Exit check</a>
+  <a href="#homework"><b>08</b>Homework</a>
+</nav>
+
+<section class="card" id="baseline">
+  <div class="kicker">01 &middot; Before teaching</div>
+  <h2>Start where you are</h2>
+  <p class="sub">A short diagnostic, not a grade. Work independently before opening the answers.</p>
+  <div class="task">
+    <strong>Baseline &middot; both papers</strong>
+    <ol>
+      <li><b>Paper 1:</b> Convert <code>101101</code><sub>2</sub> to denary.</li>
+      <li><b>Paper 1:</b> Convert <code>7B</code><sub>16</sub> to an 8-bit binary number.</li>
+      <li><b>Paper 1:</b> State one function of an operating system.</li>
+      <li><b>Paper 2:</b> An AND gate receives inputs 1 and 0. What is its output?</li>
+      <li><b>Paper 2:</b> Trace the pseudocode. What is output?
+<pre><code>Total &larr; 0
+FOR Count &larr; 1 TO 3
+    Total &larr; Total + Count
+NEXT Count
+OUTPUT Total</code></pre></li>
+    </ol>
+    <label for="baseline-work">Your answers and working</label>
+    <textarea id="baseline-work" rows="5"></textarea>
+    <details><summary>Reveal baseline answers</summary>
+      <ol><li>45: 32 + 8 + 4 + 1.</li><li><code>0111 1011</code>: 7 is <code>0111</code>, B is <code>1011</code>.</li><li>For example, managing memory, files, processes or peripheral devices. Other correct OS functions are acceptable.</li><li>0: both inputs must be 1 for AND to output 1.</li><li>6: the totals are 1, then 3, then 6.</li></ol>
+      <p>Note which answer or method was uncertain; use this evidence to adjust the lesson, not to predict an exam grade.</p>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="place-value">
+  <div class="kicker">02 &middot; Core idea</div>
+  <h2>Place value: denary and binary</h2>
+  <p class="sub">A digit&rsquo;s value depends on its position and the base.</p>
+  <p>Denary is base 10; binary is base 2 and uses only 0 and 1. Computers represent data in binary. For an 8-bit unsigned number, use these place values:</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Place value</th><th scope="col">128</th><th scope="col">64</th><th scope="col">32</th><th scope="col">16</th><th scope="col">8</th><th scope="col">4</th><th scope="col">2</th><th scope="col">1</th></tr></thead><tbody><tr><th scope="row">Example bit</th><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>
+  <p><code>01010110</code><sub>2</sub> = 64 + 16 + 4 + 2 = <b>86</b><sub>10</sub>. To go the other way, select powers of 2 that sum to the denary number, then write 1 in those positions and 0 elsewhere.</p>
+  <div class="task"><strong>Try it</strong>Convert <code>10110010</code><sub>2</sub> to denary and 75<sub>10</sub> to 8-bit binary.
+    <label for="place-work">Your working</label><textarea id="place-work" rows="3"></textarea>
+    <details><summary>Reveal answers</summary><p><code>10110010</code><sub>2</sub> = 128 + 32 + 16 + 2 = <b>178</b><sub>10</sub>. For 75, use 64 + 8 + 2 + 1: <b><code>01001011</code></b><sub>2</sub>.</p></details>
+  </div>
+</section>
+
+<section class="card" id="hex">
+  <div class="kicker">03 &middot; Group with care</div>
+  <h2>Hexadecimal is base 16</h2>
+  <p>Hexadecimal uses 0&ndash;9 and A&ndash;F for values 10&ndash;15. One hexadecimal digit represents exactly four bits. Hex is a shorter human-readable way to represent binary, for example in MAC addresses.</p>
+  <p><code>101101</code><sub>2</sub> &rarr; <code>0010 1101</code><sub>2</sub> &rarr; <code>2D</code><sub>16</sub>. Group <b>from the right</b> and pad on the left with zeros if needed. For denary, <code>2D</code><sub>16</sub> = 2 &times; 16 + 13 = 45.</p>
+  <div class="note"><strong>Check before you answer</strong>Keep each group to four bits. A group can start with zero; do not drop those zeros when writing an 8-bit result.</div>
+  <div class="task"><strong>Try it</strong>Convert <code>1110011</code><sub>2</sub> to hex, and <code>A6</code><sub>16</sub> to denary.
+    <label for="hex-work">Your working</label><textarea id="hex-work" rows="3"></textarea>
+    <details><summary>Reveal answers</summary><p><code>0111 0011</code><sub>2</sub> = <b>73</b><sub>16</sub>. <code>A6</code><sub>16</sub> = 10 &times; 16 + 6 = <b>166</b><sub>10</sub>.</p></details>
+  </div>
+</section>
+
+<section class="card" id="addition">
+  <div class="kicker">04 &middot; Binary arithmetic</div>
+  <h2>Addition and overflow</h2>
+  <p>Work from right to left: <code>1 + 1 = 10</code><sub>2</sub>, so write 0 and carry 1. A fixed 8-bit unsigned register stores values from 0 to 255. If the correct sum exceeds 255, it cannot fit: this is <b>overflow</b>.</p>
+<pre><code>  11001000   (200)
++ 01011010   ( 90)
+-----------
+1 00100010   (290)</code></pre>
+  <p>The ninth bit is a carry out. If only the low eight bits are retained, the stored pattern is <code>00100010</code> (34 unsigned), not 290.</p>
+  <div class="task"><strong>Try it</strong>Add <code>10110100</code><sub>2</sub> and <code>00110101</code><sub>2</sub>. Is there unsigned 8-bit overflow?
+    <label for="addition-work">Your working</label><textarea id="addition-work" rows="3"></textarea>
+    <details><summary>Reveal answer</summary><p><code>10110100</code> + <code>00110101</code> = <b><code>11101001</code></b><sub>2</sub> (180 + 53 = 233). No: 233 fits in 8 unsigned bits.</p></details>
+  </div>
+</section>
+
+<section class="card" id="shifts">
+  <div class="kicker">05 &middot; Fixed width</div>
+  <h2>Logical shifts</h2>
+  <p>Move every bit left or right by the requested number of places; bits leaving the 8-bit register are discarded and zeros enter at the other end.</p>
+<pre><code>Start     00110110   (54 unsigned)
+Left 2    11011000   (216 unsigned)
+Right 2   00001101   (13 unsigned)</code></pre>
+  <div class="note warn"><strong>Watch out</strong>A left shift multiplies by a power of 2 only if no 1-bits are lost. A right shift of an unsigned integer divides by a power of 2 and discards any remainder.</div>
+  <div class="task"><strong>Try it</strong>Logically shift <code>10010110</code> right by 2 places. Give the 8-bit result and its unsigned denary value.
+    <label for="shift-work">Your working</label><textarea id="shift-work" rows="3"></textarea>
+    <details><summary>Reveal answer</summary><p><b><code>00100101</code></b><sub>2</sub> = <b>37</b><sub>10</sub>. The two rightmost bits are discarded; two zeros enter on the left.</p></details>
+  </div>
+</section>
+
+<section class="card" id="signed">
+  <div class="kicker">06 &middot; Signed values</div>
+  <h2>Two&rsquo;s complement</h2>
+  <p>For signed 8-bit two&rsquo;s complement, the range is &minus;128 to +127. Non-negative values start with 0; negative values start with 1. To represent a negative number, write the positive magnitude in 8 bits, invert every bit, then add 1.</p>
+<pre><code>+37     00100101
+invert  11011010
+add 1   11011011   = -37</code></pre>
+  <p>To interpret <code>11011011</code>, invert and add 1 to get <code>00100101</code> (37); the original leading 1 indicates <b>&minus;37</b>. Alternatively, use weights &minus;128, 64, 32, 16, 8, 4, 2, 1.</p>
+  <div class="note good"><strong>Same bits, different interpretation</strong><code>11011011</code> is &minus;37 as signed two&rsquo;s complement, but 219 as unsigned. Always check the question&rsquo;s representation.</div>
+  <div class="task"><strong>Try it</strong>Represent &minus;13 in 8-bit two&rsquo;s complement. Then interpret <code>11111000</code> as an 8-bit signed integer.
+    <label for="signed-work">Your working</label><textarea id="signed-work" rows="3"></textarea>
+    <details><summary>Reveal answers</summary><p>+13 = <code>00001101</code>; invert and add 1 to get <b><code>11110011</code></b>. <code>11111000</code> represents <b>&minus;8</b> (invert and add 1 to get <code>00001000</code>).</p></details>
+  </div>
+</section>
+
+<section class="card" id="exit">
+  <div class="kicker">07 &middot; Independent check</div>
+  <h2>Five questions, five checks</h2>
+  <p>Close earlier answers. Work without notes or a calculator, showing enough working to explain your method. One point for each fully correct answer.</p>
+  <div class="task"><strong>Exit check &middot; / 5</strong>
+    <ol>
+      <li>Convert <code>10110110</code><sub>2</sub> to denary.</li>
+      <li>Convert <code>3A</code><sub>16</sub> to 8-bit binary.</li>
+      <li>Add <code>11001010</code><sub>2</sub> and <code>01001111</code><sub>2</sub>. Give the low eight bits and say whether unsigned overflow occurs.</li>
+      <li>Logically shift <code>10110100</code> right by two places. Give the 8-bit result.</li>
+      <li>Represent &minus;19 as an 8-bit two&rsquo;s complement number.</li>
+    </ol>
+    <label for="exit-work">Your five answers and working</label><textarea id="exit-work" rows="8"></textarea>
+    <details><summary>Reveal exit answers and next step</summary>
+      <ol><li><b>182</b> = 128 + 32 + 16 + 4 + 2.</li><li><b><code>00111010</code></b>.</li><li><b><code>00011001</code></b>; yes, overflow: 202 + 79 = 281, or <code>1 00011001</code><sub>2</sub>.</li><li><b><code>00101101</code></b>.</li><li><b><code>11101101</code></b>: +19 = <code>00010011</code>, invert and add 1.</li></ol>
+      <p>Record your score out of 5 and any uncertain method. A working target is 4/5 independently on two separate dates, not a Cambridge grade boundary. Below 4/5: review your errors with your tutor and try again next lesson. Even at 4/5 or above, revisit later to check retention.</p>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="homework">
+  <div class="kicker">08 &middot; After the lesson</div>
+  <h2>Homework: keep the chain going</h2>
+  <p>Correct your baseline errors, then complete these six questions without a calculator. Show your working and explain one method in a sentence. Agree a deadline and how to submit with your tutor.</p>
+  <ol>
+    <li>Convert 73<sub>10</sub> to 8-bit binary.</li>
+    <li>Convert <code>10101101</code><sub>2</sub> to hexadecimal.</li>
+    <li>Convert <code>9C</code><sub>16</sub> to denary.</li>
+    <li>Add <code>01011010</code><sub>2</sub> and <code>00110111</code><sub>2</sub>. State whether unsigned overflow occurs.</li>
+    <li>Logically shift <code>01110010</code> left by two places. Give the 8-bit result and say whether any 1-bits were lost.</li>
+    <li>Represent &minus;42 in 8-bit two&rsquo;s complement.</li>
+  </ol>
+  <label for="homework-work">Homework answers, explanation and agreed deadline</label><textarea id="homework-work" rows="8"></textarea>
+  <details><summary>Reveal homework answers after attempting</summary>
+    <ol><li><b><code>01001001</code></b>.</li><li><b><code>AD</code></b><sub>16</sub>: <code>1010 1101</code>.</li><li><b>156</b>: 9 &times; 16 + 12.</li><li><b><code>10010001</code></b>; no overflow, since 90 + 55 = 145.</li><li><b><code>11001000</code></b>; yes, a 1-bit was lost from the left.</li><li><b><code>11010110</code></b>: invert <code>00101010</code> and add 1.</li></ol>
+  </details>
+</section>
+
+<footer class="footer">
+  <p>Next lesson: text, images, sound and compression.</p>
+</footer>
+<section class="panel" aria-label="Keep your work">
+  <div class="note warn"><strong>Keep your work</strong>Typed answers are not saved or sent anywhere. Copy your work or print the page before closing or reloading it. Use the paper version if you prefer.</div>
+  <button class="button" type="button" onclick="window.print()">Print lesson / save as PDF</button>
+</section>
+</main>
+</body>
+</html>
