@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 | Computer architecture</title>
+<style>
+:root{--ink:#17223b;--soft:#4b5670;--paper:#f3f1e7;--card:#fff;--amber:#a76813;--deep:#80510c;--wash:#f7ecd5;--rule:#d8d1bc;--green:#285b3b;--gw:#e1eee6;--red:#873326;--rw:#f5e1dc;--shadow:0 2px 16px rgba(23,34,59,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}body{margin:0;background:var(--paper) radial-gradient(circle at 1px 1px,rgba(23,34,59,.05) 1px,transparent 0) 0 0/22px 22px;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}h1,h2,h3{font-family:Georgia,serif;line-height:1.2}h1,h2,h3,p{margin-top:0}a{color:#684007}a:focus-visible,summary:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #a76813;outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;padding:.65rem 1rem;background:rgba(243,241,231,.97);border-bottom:1px solid var(--rule);font-weight:700;font-size:.88rem}.wrap{max-width:920px;margin:auto;padding:0 1.25rem 4rem}.hero{text-align:center;padding:2.5rem 0 1.1rem}.hero h1{font-size:clamp(2rem,6vw,3rem);font-style:italic;font-weight:500;margin:.8rem 0}.hero p,.sub{color:var(--soft)}.stamp{width:105px;height:105px;border:2px dashed var(--amber);border-radius:50%;display:grid;place-items:center;margin:auto;color:var(--deep);font:bold .73rem/1.4 Consolas,monospace;transform:rotate(-4deg)}
+.panel,.card{background:var(--card);border:1px solid var(--rule);border-radius:9px;box-shadow:var(--shadow);padding:1.2rem 1.4rem;margin:1rem 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.5rem 0 2rem}.grid a{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.55rem;text-align:center;text-decoration:none;color:var(--ink);font-size:.84rem;font-weight:700}.grid a:hover{border-color:var(--amber)}.grid b{display:block;color:var(--deep);font:.7rem Consolas,monospace}.card{position:relative;margin:0 0 2rem;scroll-margin-top:4.5rem}.card h2{font-size:1.6rem;margin-bottom:.3rem}.card h3{margin:1.2rem 0 .4rem}.kicker{color:var(--deep);font:bold .7rem Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}.sub{font-style:italic}
+.note,.task{border-radius:6px;padding:.8rem 1rem;margin:1rem 0}.note{border:1px solid #e2c98a;background:var(--wash)}.note strong,.task>strong{display:block;font:bold .72rem Consolas,monospace;color:var(--deep);text-transform:uppercase;margin-bottom:.25rem}.note.good{background:var(--gw);border-color:#b9d8c5}.note.good strong{color:var(--green)}.note.warn{background:var(--rw);border-color:#e3b6ac}.note.warn strong{color:var(--red)}.task{background:#fcfbf7;border:1px solid var(--rule);border-left:4px solid var(--amber)}
+code,pre{font-family:Consolas,"Courier New",monospace}code{background:#eee9dc;padding:.08rem .25rem;border-radius:3px}pre{overflow-x:auto;background:#182332;color:#e3f4e9;border-radius:6px;padding:.8rem 1rem;font-size:.9rem;line-height:1.5}pre code{background:none;color:inherit;padding:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.93rem}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule)}th{color:var(--soft)}ol,ul{padding-left:1.5rem}li{margin:.25rem 0}label{display:block;font-weight:700;font-size:.9rem;margin:.75rem 0 .25rem}textarea{width:100%;min-height:5rem;resize:vertical;border:1px solid #a9a18f;border-radius:5px;padding:.65rem;font:inherit;color:var(--ink);background:#fff}details{border:1px solid var(--rule);border-radius:6px;padding:.6rem .8rem;margin:.8rem 0;background:#faf8f2}summary{cursor:pointer;color:var(--deep);font-weight:700}details[open] summary{margin-bottom:.65rem}details> :last-child{margin-bottom:0}.small{font-size:.88rem;color:var(--soft)}.button{border:1px solid var(--amber);border-radius:6px;background:var(--wash);color:var(--deep);padding:.55rem .8rem;font:inherit;font-weight:700;cursor:pointer}.footer{text-align:center;color:var(--soft);margin-top:2rem}
+@media(max-width:650px){.top{position:static}.grid{grid-template-columns:repeat(2,1fr)}.panel,.card{padding:1rem}.wrap{padding-left:.8rem;padding-right:.8rem}}
+@media print{body{background:#fff;font-size:11pt}.top,.grid,.button{display:none}.wrap{max-width:none;padding:0}.panel,.card{box-shadow:none;break-inside:avoid}a{color:inherit}textarea{min-height:3rem}details:not([open])>*:not(summary){display:none}}
+</style>
+</head>
+<body>
+<div class="top">CAMBRIDGE IGCSE 0478 &middot; LESSON 04</div>
+<main class="wrap">
+<header class="hero">
+  <div class="stamp">LESSON 04</div>
+  <h1>Inside the processor</h1>
+  <p>CPU &middot; registers &middot; buses &middot; fetch&ndash;decode&ndash;execute</p>
+</header>
+
+<section class="panel" aria-labelledby="start-heading">
+  <h2 id="start-heading">Today&rsquo;s route</h2>
+  <p>Retrieve earlier learning, practise selection inside a loop, then follow an instruction through the processor. Finish by annotating a cycle and tracing a loop independently.</p>
+  <ul>
+    <li>Explain the roles of the CPU, its registers, buses and main memory.</li>
+    <li>Describe and trace the fetch&ndash;decode&ndash;execute cycle.</li>
+    <li>Explain factors affecting CPU performance and identify embedded systems.</li>
+    <li>Trace how a selection changes an accumulator inside a loop.</li>
+  </ul>
+  <p class="small"><strong>90-minute lesson:</strong> 0&ndash;10 retrieval; 10&ndash;25 pseudocode; 25&ndash;65 CPU architecture teaching and guided practice; 65&ndash;85 independent practice and exit check; 85&ndash;90 homework.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 132" role="img" aria-labelledby="lesson-flow-title lesson-flow-desc" style="display:block;width:100%;height:auto">
+      <title id="lesson-flow-title">Lesson 4, a 90-minute route</title>
+      <desc id="lesson-flow-desc">Ten minutes of retrieval, fifteen minutes of pseudocode, forty minutes of computer architecture, twenty minutes of independent practice and exit check, and five minutes to agree homework.</desc>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="14" y="18" width="136" height="52" rx="7" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="82" y="40" fill="#17223b" font-size="14" font-weight="700">10 min</text><text x="82" y="58" fill="#4b5670" font-size="11">Retrieval</text>
+        <rect x="162" y="18" width="136" height="52" rx="7" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="230" y="40" fill="#17223b" font-size="14" font-weight="700">15 min</text><text x="230" y="58" fill="#4b5670" font-size="11">Pseudocode</text>
+        <rect x="310" y="18" width="136" height="52" rx="7" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="378" y="40" fill="#17223b" font-size="14" font-weight="700">40 min</text><text x="378" y="58" fill="#4b5670" font-size="11">Architecture</text>
+        <rect x="458" y="18" width="166" height="52" rx="7" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="541" y="40" fill="#17223b" font-size="14" font-weight="700">20 min</text><text x="541" y="58" fill="#4b5670" font-size="11">Practice and exit</text>
+        <rect x="636" y="18" width="110" height="52" rx="7" fill="#f5e1dc" stroke="#873326"></rect>
+        <text x="691" y="40" fill="#17223b" font-size="14" font-weight="700">5 min</text><text x="691" y="58" fill="#4b5670" font-size="11">Homework</text>
+      </g>
+      <text x="380" y="106" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">15 minutes of pseudocode + 40 minutes of architecture = 55 minutes of teaching and guided practice</text>
+    </svg>
+    <figcaption class="small">Standard 90-minute lesson; the 55-minute teaching block follows the academic plan.</figcaption>
+  </figure>
+</section>
+
+<nav class="grid" aria-label="Lesson sections">
+  <a href="#recall"><b>01</b>Recall</a>
+  <a href="#pseudocode"><b>02</b>Pseudocode</a>
+  <a href="#architecture"><b>03</b>Architecture</a>
+  <a href="#registers"><b>04</b>Registers</a>
+  <a href="#buses"><b>05</b>Buses</a>
+  <a href="#cycle"><b>06</b>Instruction cycle</a>
+  <a href="#performance"><b>07</b>Performance</a>
+  <a href="#embedded"><b>08</b>Embedded systems</a>
+  <a href="#exit"><b>09</b>Exit check</a>
+  <a href="#homework"><b>10</b>Homework</a>
+</nav>
+
+<section class="card" id="recall">
+  <div class="kicker">01 &middot; Retrieval</div>
+  <h2>Bring earlier learning back</h2>
+  <p class="sub">Check last lesson&rsquo;s homework, then try these without notes.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 112" role="img" aria-labelledby="recall-figure-title recall-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="recall-figure-title">Retrieval across earlier lessons</title>
+      <desc id="recall-figure-desc">Recall transmission checks, binary conversion, media-size calculation and a loop accumulator from earlier lessons.</desc>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="12" y="22" width="170" height="58" rx="8" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="97" y="47" fill="#80510c" font-size="12" font-weight="700">TRANSMISSION</text><text x="97" y="66" fill="#17223b" font-size="12">parity and ARQ</text>
+        <rect x="202" y="22" width="170" height="58" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="287" y="47" fill="#80510c" font-size="12" font-weight="700">BINARY</text><text x="287" y="66" fill="#17223b" font-size="12">denary conversion</text>
+        <rect x="392" y="22" width="170" height="58" rx="8" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="477" y="47" fill="#285b3b" font-size="12" font-weight="700">MEDIA</text><text x="477" y="66" fill="#17223b" font-size="12">image size</text>
+        <rect x="582" y="22" width="166" height="58" rx="8" fill="#f5e1dc" stroke="#873326"></rect>
+        <text x="665" y="47" fill="#873326" font-size="12" font-weight="700">PSEUDOCODE</text><text x="665" y="66" fill="#17223b" font-size="12">accumulator trace</text>
+      </g>
+    </svg>
+    <figcaption class="small">Retrieve both topic knowledge and the loop-tracing skill practised last lesson.</figcaption>
+  </figure>
+  <div class="task"><strong>Five quick questions</strong>
+    <ol>
+      <li>Append an even parity bit to <code>1011001</code>. Explain your choice.</li>
+      <li>In ARQ, what can the sender do if no acknowledgement arrives before the timeout?</li>
+      <li>Convert <code>10110110</code><sub>2</sub> to denary.</li>
+      <li>An uncompressed image is 32 &times; 32 pixels at 8 bits per pixel. Find its size in bytes, ignoring metadata.</li>
+      <li><code>Total &larr; 2</code>; then <code>FOR Count &larr; 1 TO 2</code>, add <code>Count</code> to <code>Total</code>. What is output?</li>
+    </ol>
+    <label for="recall-work">Your answers and working</label><textarea id="recall-work" rows="6"></textarea>
+    <details><summary>Reveal recall answers</summary>
+      <ol><li><b>0</b>; the data already contains four 1s, an even total.</li><li>The sender can <b>resend</b> the data after the timeout.</li><li><b>182</b> = 128 + 32 + 16 + 4 + 2.</li><li>32 &times; 32 &times; 8 = 8,192 bits; &divide; 8 = <b>1,024 bytes</b>.</li><li><b>5</b>: the total changes 2 &rarr; 3 &rarr; 5.</li></ol>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="pseudocode">
+  <div class="kicker">02 &middot; Pseudocode practice</div>
+  <h2>Selection inside a loop</h2>
+  <p class="sub">15 minutes &middot; practise the planned Session 4 skill: trace a condition and accumulator on every loop pass.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 132" role="img" aria-labelledby="pseudocode-figure-title pseudocode-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="pseudocode-figure-title">A loop repeats a selection and updates a count</title>
+      <desc id="pseudocode-figure-desc">Each loop iteration tests a condition. A true result updates the accumulator; a false result leaves it unchanged. The loop then continues.</desc>
+      <defs><marker id="pseudo-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="18" y="25" width="150" height="58" rx="8" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="93" y="50" fill="#80510c" font-size="12" font-weight="700">FOR</text><text x="93" y="68" fill="#17223b" font-size="12">next attempt</text>
+        <rect x="210" y="25" width="150" height="58" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="285" y="50" fill="#80510c" font-size="12" font-weight="700">IF</text><text x="285" y="68" fill="#17223b" font-size="12">condition?</text>
+        <rect x="402" y="25" width="150" height="58" rx="8" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="477" y="50" fill="#285b3b" font-size="12" font-weight="700">UPDATE</text><text x="477" y="68" fill="#17223b" font-size="12">accumulator</text>
+        <rect x="594" y="25" width="150" height="58" rx="8" fill="#f5e1dc" stroke="#873326"></rect>
+        <text x="669" y="50" fill="#873326" font-size="12" font-weight="700">NEXT</text><text x="669" y="68" fill="#17223b" font-size="12">iteration</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#pseudo-arrow)"><line x1="169" y1="54" x2="201" y2="54"></line><line x1="361" y1="54" x2="393" y2="54"></line><line x1="553" y1="54" x2="585" y2="54"></line></g>
+      <text x="380" y="112" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Test the condition anew each pass; record the accumulator after the branch.</text>
+    </svg>
+    <figcaption class="small">A loop controls repetition; selection controls which statements run on that pass.</figcaption>
+  </figure>
+  <div class="task">
+    <strong>Worked example</strong>
+    <p>Count how many of three input marks are at least 50. The boundary value 50 counts as a pass.</p>
+<pre><code>DECLARE Attempt : INTEGER
+DECLARE Mark : INTEGER
+DECLARE PassCount : INTEGER
+PassCount &larr; 0
+FOR Attempt &larr; 1 TO 3
+  INPUT Mark
+  IF Mark &gt;= 50 THEN
+    PassCount &larr; PassCount + 1
+  ENDIF
+NEXT Attempt
+OUTPUT PassCount</code></pre>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Attempt</th><th scope="col">Mark</th><th scope="col">Condition</th><th scope="col">PassCount after</th></tr></thead><tbody>
+      <tr><td>1</td><td>48</td><td>False</td><td>0</td></tr><tr><td>2</td><td>50</td><td>True</td><td>1</td></tr><tr><td>3</td><td>73</td><td>True</td><td>2</td></tr>
+    </tbody></table></div>
+    <p><b>Independent practice:</b> Trace the same algorithm with marks 45, 50, 62 and 50 (change the loop to four attempts). Give the value of <code>PassCount</code> after each pass and the output.</p>
+    <label for="pseudocode-work">Your trace and output</label><textarea id="pseudocode-work" rows="5"></textarea>
+    <details><summary>Reveal the session 4 answer</summary>
+      <p>The successive values of <code>PassCount</code> are 0, 1, 2 and 3. The output is <b>3</b>. The mark equal to 50 passes because the condition is <code>&gt;= 50</code>.</p>
+    </details>
+  </div>
+  <p class="small">Optional practice tool after the paper trace: <a href="https://pseudocode-compiler.sherlemious.com/">Pseudocode compiler</a>.</p>
+</section>
+
+<section class="card" id="architecture">
+  <div class="kicker">03 &middot; The big picture</div>
+  <h2>A computer follows instructions</h2>
+  <p>The <b>central processing unit (CPU)</b> processes instructions and data. A <b>microprocessor</b> is a processor implemented on a single integrated-circuit chip. Main memory holds the instructions and data currently needed by the processor.</p>
+  <p>In <b>von Neumann architecture</b>, instructions and data share the same memory and use shared pathways. The CPU repeatedly fetches an instruction, decodes it and executes it.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 170" role="img" aria-labelledby="architecture-figure-title architecture-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="architecture-figure-title">CPU and shared main memory</title>
+      <desc id="architecture-figure-desc">The CPU contains a control unit, arithmetic logic unit and registers. It communicates with main memory, which stores both instructions and data.</desc>
+      <defs><marker id="architecture-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="22" y="36" width="172" height="96" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="108" y="66" fill="#17223b" font-size="15" font-weight="700">Main memory</text><text x="108" y="91" fill="#4b5670" font-size="12">instructions</text><text x="108" y="110" fill="#4b5670" font-size="12">and data</text>
+        <rect x="286" y="20" width="264" height="128" rx="10" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="418" y="42" fill="#80510c" font-size="14" font-weight="700">CPU</text>
+        <rect x="308" y="56" width="102" height="70" rx="6" fill="#fff" stroke="#d8d1bc"></rect><text x="359" y="85" fill="#17223b" font-size="12" font-weight="700">Control</text><text x="359" y="103" fill="#4b5670" font-size="11">unit</text>
+        <rect x="426" y="56" width="102" height="70" rx="6" fill="#fff" stroke="#d8d1bc"></rect><text x="477" y="85" fill="#17223b" font-size="12" font-weight="700">ALU</text><text x="477" y="103" fill="#4b5670" font-size="11">and registers</text>
+        <rect x="620" y="48" width="118" height="72" rx="8" fill="#e1eee6" stroke="#285b3b"></rect><text x="679" y="78" fill="#285b3b" font-size="12" font-weight="700">Input /</text><text x="679" y="98" fill="#17223b" font-size="12">output devices</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#architecture-arrow)"><line x1="196" y1="68" x2="278" y2="68"></line><line x1="196" y1="102" x2="278" y2="102"></line><line x1="552" y1="84" x2="612" y2="84"></line></g>
+      <text x="237" y="57" fill="#4b5670" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">shared pathways</text>
+    </svg>
+    <figcaption class="small">In von Neumann architecture, instructions and data share main memory and pathways.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Control unit (CU):</b> decodes instructions and coordinates operations using control signals.</li>
+    <li><b>Arithmetic logic unit (ALU):</b> performs arithmetic and logical operations, including comparisons.</li>
+    <li><b>Registers:</b> small, fast storage locations inside the CPU used while processing.</li>
+  </ul>
+  <div class="note"><strong>Instruction set</strong>A CPU&rsquo;s instruction set is the collection of machine-code instructions it can recognise and execute. Different processor designs can support different instruction sets.</div>
+  <div class="task"><strong>Try it</strong>Which unit coordinates operations? Which performs an addition? What shares memory in von Neumann architecture?
+    <label for="architecture-work">Your answers</label><textarea id="architecture-work" rows="3"></textarea>
+    <details><summary>Reveal answers</summary><p>The <b>CU</b> coordinates; the <b>ALU</b> performs the addition; <b>instructions and data</b> share memory.</p></details>
+  </div>
+</section>
+
+<section class="card" id="registers">
+  <div class="kicker">04 &middot; Small and fast</div>
+  <h2>Five registers to recognise</h2>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 140" role="img" aria-labelledby="registers-figure-title registers-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="registers-figure-title">Registers used to fetch and execute an instruction</title>
+      <desc id="registers-figure-desc">The program counter supplies an address, the memory address register holds it, the memory data register receives contents, the current instruction register holds the instruction, and the accumulator stores intermediate results.</desc>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="10" y="25" width="132" height="68" rx="8" fill="#f7ecd5" stroke="#a76813"></rect><text x="76" y="51" fill="#80510c" font-size="14" font-weight="700">PC</text><text x="76" y="72" fill="#17223b" font-size="11">next address</text>
+        <rect x="162" y="25" width="132" height="68" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect><text x="228" y="51" fill="#80510c" font-size="14" font-weight="700">MAR</text><text x="228" y="72" fill="#17223b" font-size="11">address accessed</text>
+        <rect x="314" y="25" width="132" height="68" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect><text x="380" y="51" fill="#80510c" font-size="14" font-weight="700">MDR</text><text x="380" y="72" fill="#17223b" font-size="11">data transferred</text>
+        <rect x="466" y="25" width="132" height="68" rx="8" fill="#e1eee6" stroke="#285b3b"></rect><text x="532" y="51" fill="#285b3b" font-size="14" font-weight="700">CIR</text><text x="532" y="72" fill="#17223b" font-size="11">current instruction</text>
+        <rect x="618" y="25" width="132" height="68" rx="8" fill="#f5e1dc" stroke="#873326"></rect><text x="684" y="51" fill="#873326" font-size="14" font-weight="700">ACC</text><text x="684" y="72" fill="#17223b" font-size="11">intermediate result</text>
+      </g>
+      <text x="380" y="120" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">These registers have distinct roles; an address is not the data stored there.</text>
+    </svg>
+    <figcaption class="small">Follow an address from the PC and distinguish it from the memory contents.</figcaption>
+  </figure>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Register</th><th scope="col">Purpose</th></tr></thead><tbody>
+    <tr><td><b>PC</b> &mdash; program counter</td><td>Holds the address of the next instruction to fetch.</td></tr>
+    <tr><td><b>MAR</b> &mdash; memory address register</td><td>Holds the address of the memory location being accessed.</td></tr>
+    <tr><td><b>MDR</b> &mdash; memory data register</td><td>Holds data or an instruction being transferred to or from memory.</td></tr>
+    <tr><td><b>CIR</b> &mdash; current instruction register</td><td>Holds the instruction currently being decoded or executed.</td></tr>
+    <tr><td><b>ACC</b> &mdash; accumulator</td><td>Holds values and intermediate results of ALU operations.</td></tr>
+  </tbody></table></div>
+  <div class="note warn"><strong>Address or contents?</strong>The MAR holds <em>where</em> to read or write. The MDR holds <em>what</em> is being transferred. An address is not the instruction stored at that address.</div>
+  <div class="task"><strong>Try it</strong>The next instruction is at address 120; that location contains an instruction. Which register initially holds 120, which holds the address during the read, and which receives the instruction from memory?
+    <label for="registers-work">Your answers</label><textarea id="registers-work" rows="3"></textarea>
+    <details><summary>Reveal answers</summary><p>The <b>PC</b> initially holds 120; the address is copied to the <b>MAR</b>; the instruction is transferred from memory into the <b>MDR</b>, then to the CIR.</p></details>
+  </div>
+</section>
+
+<section class="card" id="buses">
+  <div class="kicker">05 &middot; Moving information</div>
+  <h2>Three buses</h2>
+  <p>A bus is a set of connections used to transfer information between components.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 178" role="img" aria-labelledby="buses-figure-title buses-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="buses-figure-title">Address, data and control buses</title>
+      <desc id="buses-figure-desc">The address bus carries an address from CPU to memory. The data bus transfers information in either direction. The control bus carries read or write signals.</desc>
+      <defs><marker id="buses-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="20" y="56" width="132" height="62" rx="8" fill="#f7ecd5" stroke="#a76813"></rect><text x="86" y="83" fill="#80510c" font-size="14" font-weight="700">CPU</text><text x="86" y="102" fill="#4b5670" font-size="11">processor</text>
+        <rect x="608" y="56" width="132" height="62" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect><text x="674" y="83" fill="#17223b" font-size="14" font-weight="700">Memory</text><text x="674" y="102" fill="#4b5670" font-size="11">storage</text>
+        <text x="380" y="36" fill="#80510c" font-size="12" font-weight="700">ADDRESS BUS</text><text x="380" y="93" fill="#285b3b" font-size="12" font-weight="700">DATA BUS</text><text x="380" y="151" fill="#873326" font-size="12" font-weight="700">CONTROL BUS</text>
+      </g>
+      <g stroke-width="2">
+        <line x1="154" y1="40" x2="604" y2="40" stroke="#a76813" marker-end="url(#buses-arrow)"></line>
+        <line x1="154" y1="83" x2="604" y2="83" stroke="#285b3b" marker-end="url(#buses-arrow)"></line>
+        <line x1="604" y1="101" x2="154" y2="101" stroke="#285b3b" marker-end="url(#buses-arrow)"></line>
+        <line x1="154" y1="137" x2="604" y2="137" stroke="#873326" marker-end="url(#buses-arrow)"></line>
+      </g>
+      <text x="380" y="57" fill="#4b5670" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">CPU to addressed location</text>
+      <text x="380" y="169" fill="#4b5670" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle">Read / write signals from CPU</text>
+    </svg>
+    <figcaption class="small">Memory reads return data to the CPU; writes send data from the CPU to memory.</figcaption>
+  </figure>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Bus</th><th scope="col">Carries</th><th scope="col">Typical direction</th></tr></thead><tbody>
+    <tr><td><b>Address bus</b></td><td>The address of a location to access.</td><td>From CPU to memory or another addressed device.</td></tr>
+    <tr><td><b>Data bus</b></td><td>Data and instructions being transferred.</td><td>Both directions: memory reads and writes.</td></tr>
+    <tr><td><b>Control bus</b></td><td>Signals such as memory read and write.</td><td>Signals can travel in either direction, depending on their purpose.</td></tr>
+  </tbody></table></div>
+  <div class="task"><strong>Try it</strong>For a memory read, identify the bus for the address, the read signal and the instruction returned from memory.
+    <label for="buses-work">Your answers</label><textarea id="buses-work" rows="3"></textarea>
+    <details><summary>Reveal answers</summary><p>Address: <b>address bus</b>. Read signal: <b>control bus</b>. Instruction: <b>data bus</b>.</p></details>
+  </div>
+</section>
+
+<section class="card" id="cycle">
+  <div class="kicker">06 &middot; Worked trace</div>
+  <h2>Fetch, decode, execute</h2>
+  <p>Follow one simplified example. Assume each instruction occupies one address, the PC starts at <b>100</b>, and memory address 100 contains the instruction <code>LOAD 200</code>. Memory address 200 contains the value <b>37</b>. Here <code>LOAD 200</code> means &ldquo;load the value at address 200 into the accumulator&rdquo;.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 134" role="img" aria-labelledby="cycle-figure-title cycle-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="cycle-figure-title">Fetch, decode and execute loop</title>
+      <desc id="cycle-figure-desc">The processor fetches an instruction from memory, decodes it in the control unit, executes the operation, and returns to fetch the next instruction.</desc>
+      <defs><marker id="cycle-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="45" y="25" width="184" height="58" rx="8" fill="#f7ecd5" stroke="#a76813"></rect><text x="137" y="50" fill="#80510c" font-size="14" font-weight="700">FETCH</text><text x="137" y="69" fill="#17223b" font-size="12">instruction from memory</text>
+        <rect x="288" y="25" width="184" height="58" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect><text x="380" y="50" fill="#80510c" font-size="14" font-weight="700">DECODE</text><text x="380" y="69" fill="#17223b" font-size="12">control unit interprets</text>
+        <rect x="531" y="25" width="184" height="58" rx="8" fill="#e1eee6" stroke="#285b3b"></rect><text x="623" y="50" fill="#285b3b" font-size="14" font-weight="700">EXECUTE</text><text x="623" y="69" fill="#17223b" font-size="12">operation is carried out</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#cycle-arrow)"><line x1="230" y1="54" x2="280" y2="54"></line><line x1="473" y1="54" x2="523" y2="54"></line><path d="M623 86 C623 120,137 120,137 86" fill="none"></path></g>
+      <text x="380" y="116" fill="#4b5670" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Repeat for the next instruction unless execution changes the PC.</text>
+    </svg>
+    <figcaption class="small">During one cycle, the PC advances to the next sequential instruction address; a branch may change it.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Fetch:</b> copy the address 100 from the PC to the MAR. The address travels on the address bus and the CU sends a memory-read signal on the control bus.</li>
+    <li>Memory returns <code>LOAD 200</code> on the data bus into the MDR. The PC advances to <b>101</b>, the next sequential instruction address; the instruction is copied from the MDR to the CIR.</li>
+    <li><b>Decode:</b> the CU interprets the instruction in the CIR and identifies the operation and its address.</li>
+    <li><b>Execute:</b> for this load instruction, the CU causes address <b>200</b> to be placed in the MAR and requests another memory read. The value <b>37</b> returns on the data bus via the MDR and is placed in the ACC.</li>
+  </ol>
+  <div class="note good"><strong>At the end of this example</strong>CIR = <code>LOAD 200</code>, ACC = 37 and PC = 101. The next cycle fetches the instruction at 101, unless execution changes the PC, for example through a branch.</div>
+  <div class="note"><strong>Execution depends on the instruction</strong>A load transfers a value; an arithmetic instruction may use the ALU; a store can transfer a value to memory. Not every instruction performs the same steps.</div>
+  <div class="task"><strong>Try it</strong>Suppose the PC starts at 40, memory[40] contains <code>LOAD 75</code>, and memory[75] contains 12. Under the same assumptions, give the values in the PC, CIR and ACC after execution.
+    <label for="cycle-work">Your trace</label><textarea id="cycle-work" rows="4"></textarea>
+    <details><summary>Reveal trace</summary><p>Fetch from address <b>40</b>, then advance PC to <b>41</b>. CIR holds <b><code>LOAD 75</code></b>. The instruction reads memory[75], so ACC becomes <b>12</b>.</p></details>
+  </div>
+</section>
+
+<section class="card" id="performance">
+  <div class="kicker">07 &middot; Performance</div>
+  <h2>What affects processing speed?</h2>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 136" role="img" aria-labelledby="performance-figure-title performance-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="performance-figure-title">Three factors that can affect CPU performance</title>
+      <desc id="performance-figure-desc">Clock speed affects cycles per second, multiple cores can run parallel work, and cache can reduce slower main-memory accesses when requested data is cached.</desc>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="20" y="20" width="220" height="82" rx="8" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="130" y="47" fill="#80510c" font-size="14" font-weight="700">CLOCK SPEED</text><text x="130" y="70" fill="#17223b" font-size="12">cycles per second</text><text x="130" y="88" fill="#4b5670" font-size="11">measured in hertz</text>
+        <rect x="270" y="20" width="220" height="82" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="380" y="47" fill="#80510c" font-size="14" font-weight="700">CORES</text><text x="380" y="70" fill="#17223b" font-size="12">independent processors</text><text x="380" y="88" fill="#4b5670" font-size="11">help parallel work</text>
+        <rect x="520" y="20" width="220" height="82" rx="8" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="630" y="47" fill="#285b3b" font-size="14" font-weight="700">CACHE</text><text x="630" y="70" fill="#17223b" font-size="12">small, fast memory</text><text x="630" y="88" fill="#4b5670" font-size="11">can reduce memory waits</text>
+      </g>
+      <text x="380" y="125" fill="#4b5670" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Each benefit depends on the processor and the work being done.</text>
+    </svg>
+    <figcaption class="small">Describe a possible benefit and its limitation rather than claiming one factor always makes a CPU faster.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Clock speed:</b> clock cycles per second, measured in hertz. A higher clock speed can allow more cycles per second; instructions may take different numbers of cycles.</li>
+    <li><b>Cores:</b> independent processing units within a CPU. More cores can help run more tasks or parallel work at once, if software can use them.</li>
+    <li><b>Cache:</b> small, fast memory close to the processing cores that holds frequently needed instructions and data. A larger cache can reduce slower accesses to main memory when the needed data is already cached.</li>
+  </ul>
+  <div class="note warn"><strong>Make a qualified comparison</strong>More cores, a higher clock speed or a larger cache can improve performance, but none guarantees every program will run faster. The workload and processor design matter.</div>
+  <div class="task"><strong>Try it</strong>Why might a larger cache help a program that repeatedly accesses the same data? Why might extra cores not help a task that cannot be split?
+    <label for="performance-work">Your explanation</label><textarea id="performance-work" rows="4"></textarea>
+    <details><summary>Reveal a possible answer</summary><p>The frequently used data may be found in <b>fast cache</b> instead of being fetched from slower main memory. A task that cannot run parts concurrently may be unable to use the extra cores.</p></details>
+  </div>
+</section>
+
+<section class="card" id="embedded">
+  <div class="kicker">08 &middot; Dedicated devices</div>
+  <h2>Embedded or general purpose?</h2>
+  <p>An <b>embedded system</b> is a computer built into a larger device to perform a dedicated function or set of functions. For example, a washing machine controller reads inputs and controls the wash cycle. A general-purpose laptop can run many different applications chosen by its user.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 146" role="img" aria-labelledby="embedded-figure-title embedded-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="embedded-figure-title">An embedded system controls a dedicated device</title>
+      <desc id="embedded-figure-desc">A washing-machine sensor sends input to an embedded controller, which controls outputs such as the motor and water valve for the wash cycle.</desc>
+      <defs><marker id="embedded-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="30" y="30" width="190" height="66" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="125" y="56" fill="#17223b" font-size="13" font-weight="700">Sensor / input</text><text x="125" y="77" fill="#4b5670" font-size="11">door, water level</text>
+        <rect x="285" y="20" width="190" height="86" rx="8" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="380" y="53" fill="#80510c" font-size="13" font-weight="700">Embedded</text><text x="380" y="73" fill="#17223b" font-size="13">controller</text><text x="380" y="92" fill="#4b5670" font-size="11">dedicated wash cycle</text>
+        <rect x="540" y="30" width="190" height="66" rx="8" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="635" y="56" fill="#285b3b" font-size="13" font-weight="700">Output / actuator</text><text x="635" y="77" fill="#4b5670" font-size="11">motor, water valve</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#embedded-arrow)"><line x1="221" y1="63" x2="277" y2="63"></line><line x1="476" y1="63" x2="532" y2="63"></line></g>
+      <text x="380" y="132" fill="#4b5670" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">A laptop, by contrast, runs many different user-chosen applications.</text>
+    </svg>
+    <figcaption class="small">A dedicated system reads its environment and controls a specific device function.</figcaption>
+  </figure>
+  <div class="task"><strong>Try it</strong>Identify the embedded system in a washing machine and explain one difference from a general-purpose computer.
+    <label for="embedded-work">Your explanation</label><textarea id="embedded-work" rows="3"></textarea>
+    <details><summary>Reveal a possible answer</summary><p>The <b>washing machine controller</b> is embedded: it controls a specific device and its wash functions. A general-purpose computer is designed to run many different applications.</p></details>
+  </div>
+</section>
+
+<section class="card" id="exit">
+  <div class="kicker">09 &middot; Independent check</div>
+  <h2>Annotate a cycle and trace a loop</h2>
+  <p>Close earlier answers. Complete both parts independently: annotate the processor cycle, then trace selection inside a short loop.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 118" role="img" aria-labelledby="exit-figure-title exit-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="exit-figure-title">Two independent exit-check tasks</title>
+      <desc id="exit-figure-desc">First annotate a processor instruction cycle. Then record each iteration and accumulator value for a short loop containing selection.</desc>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="44" y="22" width="290" height="62" rx="8" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="189" y="49" fill="#80510c" font-size="14" font-weight="700">1. Annotate the CPU cycle</text><text x="189" y="69" fill="#4b5670" font-size="12">registers, buses, values</text>
+        <rect x="426" y="22" width="290" height="62" rx="8" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="571" y="49" fill="#285b3b" font-size="14" font-weight="700">2. Trace the algorithm</text><text x="571" y="69" fill="#4b5670" font-size="12">condition and accumulator</text>
+      </g>
+      <path d="M335 53 L425 53" stroke="#80510c" stroke-width="2"></path>
+      <text x="380" y="107" fill="#4b5670" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">Show working for both checks; reveal answers only after attempting.</text>
+    </svg>
+    <figcaption class="small">The exit evidence checks both CPU-cycle understanding and independent pseudocode tracing.</figcaption>
+  </figure>
+  <p>For the cycle, use this simplified model: each instruction occupies one address, and <code>LOAD x</code> places the value stored at address <code>x</code> in the ACC. Initially PC = <b>20</b>; memory[20] contains <code>LOAD 90</code>; memory[90] contains <b>7</b>.</p>
+  <div class="task"><strong>Exit check &middot; 9 points total</strong>
+    <p><b>Part A &middot; CPU cycle (5 points)</b></p>
+    <ol>
+      <li>Name the register that holds 20 before fetch and the register to which 20 is copied.</li>
+      <li>Name the bus that carries address 20 and the bus that carries the read signal.</li>
+      <li>Name the register that receives the instruction from memory and the register holding it during decode.</li>
+      <li>Name the unit that decodes the instruction. What value is in the PC after it advances?</li>
+      <li>During execution, what address is read next, and what value ends in the ACC?</li>
+    </ol>
+    <label for="exit-work">Your annotated CPU cycle</label><textarea id="exit-work" rows="6"></textarea>
+    <p><b>Part B &middot; Selection inside a loop (4 points)</b> Trace each pass and give the output.</p>
+<pre><code>DECLARE Attempt : INTEGER
+DECLARE Total : INTEGER
+Total &larr; 0
+FOR Attempt &larr; 1 TO 3
+  IF Attempt &gt;= 2 THEN
+    Total &larr; Total + Attempt
+  ELSE
+    Total &larr; Total + 1
+  ENDIF
+NEXT Attempt
+OUTPUT Total</code></pre>
+    <label for="exit-loop-work">Your trace table and output</label><textarea id="exit-loop-work" rows="5"></textarea>
+    <details><summary>Reveal exit answers and next step</summary>
+      <ol><li><b>PC</b>, then <b>MAR</b>.</li><li><b>Address bus</b>; <b>control bus</b>.</li><li><b>MDR</b>, then <b>CIR</b>.</li><li><b>CU</b>; PC = <b>21</b>.</li><li>Read address <b>90</b>; ACC = <b>7</b>.</li></ol>
+      <p>Loop trace: Attempt 1 fails the condition, so Total becomes 1; Attempt 2 passes, so Total becomes 3; Attempt 3 passes, so Total becomes 6. Output: <b>6</b>.</p>
+      <p>Award up to 5 points for Part A and 4 for Part B (each updated total and the output). Record your score out of 9 and note what to retest; this is a learning check, not a grade boundary.</p>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="homework">
+  <div class="kicker">10 &middot; After the lesson</div>
+  <h2>Homework: computer architecture practice</h2>
+  <p>Complete the companion worksheet: 28 marks covering CPU components, the instruction cycle, performance, embedded systems, a selection/loop trace and retrieval. It includes an answer guide and related Cambridge paper references.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 126" role="img" aria-labelledby="homework-figure-title homework-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="homework-figure-title">Homework practice sequence</title>
+      <desc id="homework-figure-desc">Complete CPU explanations, trace selection inside a loop, answer three retrieval questions, and then check the answer guide.</desc>
+      <defs><marker id="homework-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="16" y="24" width="168" height="60" rx="8" fill="#f7ecd5" stroke="#a76813"></rect><text x="100" y="50" fill="#80510c" font-size="12" font-weight="700">CPU questions</text><text x="100" y="69" fill="#4b5670" font-size="11">explain the system</text>
+        <rect x="204" y="24" width="168" height="60" rx="8" fill="#e1eee6" stroke="#285b3b"></rect><text x="288" y="50" fill="#285b3b" font-size="12" font-weight="700">Loop trace</text><text x="288" y="69" fill="#4b5670" font-size="11">condition + total</text>
+        <rect x="392" y="24" width="168" height="60" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect><text x="476" y="50" fill="#80510c" font-size="12" font-weight="700">Retrieval</text><text x="476" y="69" fill="#4b5670" font-size="11">three short questions</text>
+        <rect x="580" y="24" width="164" height="60" rx="8" fill="#f5e1dc" stroke="#873326"></rect><text x="662" y="50" fill="#873326" font-size="12" font-weight="700">Check</text><text x="662" y="69" fill="#4b5670" font-size="11">after attempting</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#homework-arrow)"><line x1="185" y1="54" x2="197" y2="54"></line><line x1="373" y1="54" x2="385" y2="54"></line><line x1="561" y1="54" x2="573" y2="54"></line></g>
+    </svg>
+    <figcaption class="small">Finish the worksheet before checking its answer guide or trying the related past-paper questions.</figcaption>
+  </figure>
+  <p><a href="04-computer-architecture-homework-practice.html"><b>Open the Lesson 4 homework practice sheet</b></a> (HTML; usable offline and printable).</p>
+  <div class="task"><strong>Before you finish</strong>
+    <ul>
+      <li>Attempt every question before reading the answer guide.</li>
+      <li>Show each value in the selection/loop trace, not just the final output.</li>
+      <li>Record your score and one idea to revisit.</li>
+    </ul>
+  </div>
+  <label for="homework-record">Your score and one point to review</label><textarea id="homework-record" rows="3"></textarea>
+</section>
+
+<footer class="footer"><p>Next lesson: hardware and networks.</p></footer>
+<section class="panel" aria-label="Keep your work">
+  <figure style="margin:0 0 1rem">
+    <svg viewBox="0 0 600 92" role="img" aria-labelledby="keep-work-title keep-work-desc" style="display:block;width:100%;height:auto">
+      <title id="keep-work-title">Keep a copy of your answers</title>
+      <desc id="keep-work-desc">Typed answers stay in this page, so copy your work or print or save it as a PDF before closing.</desc>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="20" y="16" width="160" height="52" rx="8" fill="#f7ecd5" stroke="#a76813"></rect><text x="100" y="47" fill="#80510c" font-size="13" font-weight="700">Write answers</text>
+        <rect x="220" y="16" width="160" height="52" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect><text x="300" y="47" fill="#17223b" font-size="13" font-weight="700">Copy or keep work</text>
+        <rect x="420" y="16" width="160" height="52" rx="8" fill="#e1eee6" stroke="#285b3b"></rect><text x="500" y="47" fill="#285b3b" font-size="13" font-weight="700">Print / save PDF</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="note warn"><strong>Keep your work</strong>Typed answers are not saved or sent anywhere. Copy your work or print the page before closing or reloading it. Use the paper version if you prefer.</div>
+  <button class="button" type="button" onclick="window.print()">Print lesson / save as PDF</button>
+</section>
+</main>
+</body>
+</html>

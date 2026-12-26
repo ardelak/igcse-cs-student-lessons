@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 homework practice</title>
+<style>
+:root{color-scheme:light;--ink:#17223b;--soft:#4b5670;--paper:#f3f1e7;--card:#fff;--amber:#a76813;--deep:#80510c;--rule:#d8d1bc;--wash:#f7ecd5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:900px;margin:auto;padding:1.2rem 1rem 3rem}.sheet{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:clamp(1rem,4vw,2rem);box-shadow:0 2px 16px rgba(23,34,59,.07)}h1,h2,h3{font-family:Georgia,serif;line-height:1.25}h1{font-size:clamp(1.8rem,5vw,2.5rem)}h2{font-size:1.5rem;margin-top:1.8rem;border-bottom:1px solid var(--rule);padding-bottom:.35rem}h3{font-size:1.2rem}a{color:#684007}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}code,pre{font-family:Consolas,"Courier New",monospace}code{background:#eee9dc;padding:.08rem .25rem;border-radius:3px}pre{overflow:auto;background:#182332;color:#e3f4e9;border-radius:6px;padding:.9rem 1rem}pre code{background:none;color:inherit;padding:0}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule)}th{background:#f7ecd5}details{margin-top:1.5rem;border:1px solid var(--rule);border-radius:7px;background:#faf8f2;padding:.8rem 1rem}summary{cursor:pointer;color:var(--deep);font-weight:700}.back{display:inline-block;margin-bottom:1rem}.privacy{margin-top:1.5rem;padding:1rem;background:#f7ecd5;border:1px solid #e2c98a;border-radius:7px}.button{border:1px solid var(--amber);border-radius:6px;background:#f7ecd5;color:var(--deep);padding:.6rem .9rem;font:inherit;font-weight:700;cursor:pointer;margin-top:.7rem}@media print{body{background:#fff;font-size:11pt}main{max-width:none;padding:0}.sheet{box-shadow:none;border:0;padding:0}.button,.back{display:none}details{break-before:page}a{color:inherit}}
+</style>
+</head>
+<body><main>
+<a class="back" href="04-computer-architecture.html">Back to Lesson 4</a>
+<article class="sheet">
+<h1>Lesson 04 Homework: Computer Architecture</h1>
+<p><strong>Course:</strong> Cambridge IGCSE Computer Science 0478<br>
+<strong>Name:</strong> ______________________________<br>
+<strong>Suggested time:</strong> 30 minutes<br>
+<strong>Total:</strong> 28 marks</p>
+<p>Complete all questions before opening the answer guide. Show each step of the pseudocode trace. These are original exam-style practice questions, not copied Cambridge question text.</p>
+<h2>1. CPU and shared memory [5]</h2>
+<p>A computer uses von Neumann architecture.</p>
+<p><strong>a)</strong> Name three components found within the CPU. [3]</p>
+<ol>
+<li>
+<hr />
+</li>
+<li>
+<hr />
+</li>
+<li>
+<hr />
+</li>
+</ol>
+<p><strong>b)</strong> What two types of information are stored together in main memory in this architecture? [2]</p>
+<hr />
+<h2>2. Follow an instruction [6]</h2>
+<p>The program counter (PC) contains <code>120</code>. Memory location <code>120</code> contains the instruction <code>LOAD 400</code>. Memory location <code>400</code> contains the value <code>26</code>. Assume each instruction occupies one memory address and <code>LOAD 400</code> places the contents of address <code>400</code> in the accumulator.</p>
+<p><strong>a)</strong> Which bus carries address <code>120</code> to memory? Name the control signal sent for this fetch. [2]</p>
+<hr />
+<p><strong>b)</strong> What is the value of the PC after it advances to the next sequential instruction? [1]</p>
+<hr />
+<p><strong>c)</strong> Which register first receives the fetched instruction from memory? Which register holds it while it is decoded? [2]</p>
+<hr />
+<p><strong>d)</strong> What value is in the accumulator after <code>LOAD 400</code> executes? [1]</p>
+<hr />
+<h2>3. CPU performance [5]</h2>
+<p><strong>a)</strong> State the unit used to measure clock speed. [1]</p>
+<hr />
+<p><strong>b)</strong> Explain how a CPU with multiple cores could improve performance. [2]</p>
+<p>________________________________________________________________<br></p>
+<hr />
+<p><strong>c)</strong> Explain how cache can reduce the time a processor spends waiting for data. [2]</p>
+<p>________________________________________________________________<br></p>
+<hr />
+<h2>4. Embedded systems [3]</h2>
+<p>A washing machine contains a computer that reads sensors and controls the wash cycle.</p>
+<p><strong>a)</strong> Describe what is meant by an embedded system. [2]</p>
+<p>________________________________________________________________<br></p>
+<hr />
+<p><strong>b)</strong> State the dedicated function of the embedded system in this example. [1]</p>
+<hr />
+<h2>5. Selection inside a loop [6]</h2>
+<p>Trace the following pseudocode. Record the value of <code>Total</code> after every loop pass.</p>
+<pre><code class="language-text">DECLARE Step : INTEGER
+DECLARE Total : INTEGER
+Total ← 0
+FOR Step ← 1 TO 4
+  IF Step &gt; 2 THEN
+    Total ← Total + Step
+  ELSE
+    Total ← Total + 1
+  ENDIF
+NEXT Step
+OUTPUT Total
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Step</th>
+<th style="text-align:center">Is <code>Step &gt; 2</code> true?</th>
+<th style="text-align:right"><code>Total</code> after this pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:center">__________</td>
+<td style="text-align:right">__________</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:center">__________</td>
+<td style="text-align:right">__________</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:center">__________</td>
+<td style="text-align:right">__________</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:center">__________</td>
+<td style="text-align:right">__________</td>
+</tr>
+</tbody>
+</table>
+<p>Output: __________</p>
+<p><strong>a)</strong> Give the output. [5 marks for the four updated values and final output]<br>
+<strong>b)</strong> If the condition changes to <code>Step &gt;= 2</code>, what is the new output? [1]</p>
+<p>New output: __________</p>
+<p>Optional practice tool, only after completing the paper trace: <a href="https://pseudocode-compiler.sherlemious.com/">Pseudocode compiler</a>.</p>
+<h2>6. Retrieval [3]</h2>
+<p><strong>a)</strong> Convert 8,192 bits to KiB. [1]</p>
+<hr />
+<p><strong>b)</strong> Convert <code>11001010</code>₂ to denary. [1]</p>
+<hr />
+<p><strong>c)</strong> Convert <code>2D</code>₁₆ to 8-bit binary. [1]</p>
+<hr />
+<hr />
+
+<details><summary>Reveal the answer guide after attempting the questions</summary>
+<h2>Answer guide</h2>
+<p>Attempt the questions before reading this section. Award marks for the stated ideas; these are indicative practice answers, not an official Cambridge mark scheme.</p>
+<h3>1. CPU and shared memory [5]</h3>
+<p><strong>a)</strong> Any three CPU components: control unit (CU), arithmetic logic unit (ALU), and registers. Examples of registers include the PC, MAR, MDR, CIR and ACC. (1 each)<br>
+<strong>b)</strong> Instructions and data are both stored in main memory. (1 each)</p>
+<h3>2. Follow an instruction [6]</h3>
+<p><strong>a)</strong> The address bus carries <code>120</code>; the CU sends a read signal on the control bus. (1 each)<br>
+<strong>b)</strong> PC = <code>121</code>. (1)<br>
+<strong>c)</strong> The MDR receives the instruction from memory; it is then copied to the CIR for decoding. (1 each)<br>
+<strong>d)</strong> The ACC contains <code>26</code>. (1)</p>
+<h3>3. CPU performance [5]</h3>
+<p><strong>a)</strong> Hertz (Hz). (1)<br>
+<strong>b)</strong> Cores can process separate instructions or tasks at the same time. This can improve performance when the software and workload can be divided into parallel work. (1 each)<br>
+<strong>c)</strong> Cache holds frequently used instructions or data close to the CPU. If the needed item is in cache, it can be accessed faster than fetching it from main memory, reducing waiting. (1 each)</p>
+<h3>4. Embedded systems [3]</h3>
+<p><strong>a)</strong> A computer built into a larger device (1) to perform a dedicated function or set of functions (1).<br>
+<strong>b)</strong> It controls the washing machine's wash cycle, such as responding to sensors and operating the machine's components. (1)</p>
+<h3>5. Selection inside a loop [6]</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Step</th>
+<th style="text-align:center">Is <code>Step &gt; 2</code> true?</th>
+<th style="text-align:right"><code>Total</code> after this pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:center">No</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:center">No</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:center">Yes</td>
+<td style="text-align:right">9</td>
+</tr>
+</tbody>
+</table>
+<p>The original output is <strong>9</strong>. Award one mark for each correct updated value and one for the output. (5)<br>
+With <code>Step &gt;= 2</code>, the values become 1, 3, 6 and 10; the new output is <strong>10</strong>. (1)</p>
+<h3>6. Retrieval [3]</h3>
+<p><strong>a)</strong> 8,192 bits ÷ 8 = 1,024 bytes; 1,024 bytes = <strong>1 KiB</strong>. (1)<br>
+<strong>b)</strong> <strong>202</strong>. (1)<br>
+<strong>c)</strong> <strong>00101101</strong>. (1)</p>
+<h2>Further Cambridge practice</h2>
+<p>These are related questions from Cambridge papers. Find them on the <a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/">official Cambridge 0478 past-paper and specimen page</a>. Attempt them after this worksheet and check the current syllabus before using older papers.</p>
+<ul>
+<li>June 2024 Paper 11, Question 5(c–d): RAM and the fetch stage.</li>
+<li>2023 Specimen Paper 1A, Question 4: von Neumann architecture, CPU components, the control unit and cores.</li>
+<li>2023 Specimen Paper 1B, Question 3(a–b): MDR, ALU and embedded systems.</li>
+</ul>
+
+</details>
+</article>
+<section class="privacy"><strong>Keep your work:</strong> Typed answers are not saved or sent. Write answers on paper or print this page before closing.<br><button class="button" type="button" onclick="window.print()">Print / save as PDF</button></section>
+</main></body>
+</html>

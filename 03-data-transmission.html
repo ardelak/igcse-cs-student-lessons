@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 | Data transmission and error detection</title>
+<style>
+:root{--ink:#17223b;--soft:#4b5670;--paper:#f3f1e7;--card:#fff;--amber:#a76813;--deep:#80510c;--wash:#f7ecd5;--rule:#d8d1bc;--green:#285b3b;--gw:#e1eee6;--red:#873326;--rw:#f5e1dc;--shadow:0 2px 16px rgba(23,34,59,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}body{margin:0;background:var(--paper) radial-gradient(circle at 1px 1px,rgba(23,34,59,.05) 1px,transparent 0) 0 0/22px 22px;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}h1,h2,h3{font-family:Georgia,serif;line-height:1.2}h1,h2,h3,p{margin-top:0}a{color:#684007}a:focus-visible,summary:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #a76813;outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;padding:.65rem 1rem;background:rgba(243,241,231,.97);border-bottom:1px solid var(--rule);font-weight:700;font-size:.88rem}.wrap{max-width:920px;margin:auto;padding:0 1.25rem 4rem}.hero{text-align:center;padding:2.5rem 0 1.1rem}.hero h1{font-size:clamp(2rem,6vw,3rem);font-style:italic;font-weight:500;margin:.8rem 0}.hero p,.sub{color:var(--soft)}.stamp{width:105px;height:105px;border:2px dashed var(--amber);border-radius:50%;display:grid;place-items:center;margin:auto;color:var(--deep);font:bold .73rem/1.4 Consolas,monospace;transform:rotate(-4deg)}
+.panel,.card{background:var(--card);border:1px solid var(--rule);border-radius:9px;box-shadow:var(--shadow);padding:1.2rem 1.4rem;margin:1rem 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.5rem 0 2rem}.grid a{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:.55rem;text-align:center;text-decoration:none;color:var(--ink);font-size:.84rem;font-weight:700}.grid a:hover{border-color:var(--amber)}.grid b{display:block;color:var(--deep);font:.7rem Consolas,monospace}.card{position:relative;margin:0 0 2rem;scroll-margin-top:4.5rem}.card h2{font-size:1.6rem;margin-bottom:.3rem}.card h3{margin:1.2rem 0 .4rem}.kicker{color:var(--deep);font:bold .7rem Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}.sub{font-style:italic}
+.note,.task{border-radius:6px;padding:.8rem 1rem;margin:1rem 0}.note{border:1px solid #e2c98a;background:var(--wash)}.note strong,.task>strong{display:block;font:bold .72rem Consolas,monospace;color:var(--deep);text-transform:uppercase;margin-bottom:.25rem}.note.good{background:var(--gw);border-color:#b9d8c5}.note.good strong{color:var(--green)}.note.warn{background:var(--rw);border-color:#e3b6ac}.note.warn strong{color:var(--red)}.task{background:#fcfbf7;border:1px solid var(--rule);border-left:4px solid var(--amber)}
+code,pre{font-family:Consolas,"Courier New",monospace}code{background:#eee9dc;padding:.08rem .25rem;border-radius:3px}pre{overflow-x:auto;background:#182332;color:#e3f4e9;border-radius:6px;padding:.8rem 1rem;font-size:.9rem;line-height:1.5}pre code{background:none;color:inherit;padding:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.93rem}th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--rule)}th{color:var(--soft)}ol,ul{padding-left:1.5rem}li{margin:.25rem 0}label{display:block;font-weight:700;font-size:.9rem;margin:.75rem 0 .25rem}textarea{width:100%;min-height:5rem;resize:vertical;border:1px solid #a9a18f;border-radius:5px;padding:.65rem;font:inherit;color:var(--ink);background:#fff}details{border:1px solid var(--rule);border-radius:6px;padding:.6rem .8rem;margin:.8rem 0;background:#faf8f2}summary{cursor:pointer;color:var(--deep);font-weight:700}details[open] summary{margin-bottom:.65rem}details> :last-child{margin-bottom:0}.small{font-size:.88rem;color:var(--soft)}.button{border:1px solid var(--amber);border-radius:6px;background:var(--wash);color:var(--deep);padding:.55rem .8rem;font:inherit;font-weight:700;cursor:pointer}.footer{text-align:center;color:var(--soft);margin-top:2rem}
+@media(max-width:650px){.top{position:static}.grid{grid-template-columns:repeat(2,1fr)}.panel,.card{padding:1rem}.wrap{padding-left:.8rem;padding-right:.8rem}}
+@media print{body{background:#fff;font-size:11pt}.top,.grid,.button{display:none}.wrap{max-width:none;padding:0}.panel,.card{box-shadow:none;break-inside:avoid}a{color:inherit}textarea{min-height:3rem}details:not([open])>*:not(summary){display:none}}
+</style>
+</head>
+<body>
+<div class="top">CAMBRIDGE IGCSE 0478 &middot; LESSON 03</div>
+<main class="wrap">
+<header class="hero">
+  <div class="stamp">LESSON 03</div>
+  <h1>Getting data across</h1>
+  <p>Transmission methods &middot; packet switching &middot; error detection &middot; encryption</p>
+</header>
+
+<section class="panel" aria-labelledby="start-heading">
+  <h2 id="start-heading">Today&rsquo;s route</h2>
+  <p>Revisit three pseudocode foundations, then follow data across a network, learn how transmission errors are checked and practise writing answers that earn clear marks. Show your working; do not use a calculator.</p>
+  <ul>
+    <li>Compare serial and parallel transmission and simplex, half-duplex and full-duplex communication.</li>
+    <li>Explain packet structure and packet switching.</li>
+    <li>Apply parity and describe checksums, echo checks, check digits and positive ARQ.</li>
+    <li>Explain how symmetric and asymmetric encryption keep data confidential.</li>
+  </ul>
+  <p class="small"><strong>Extended 135-minute lesson:</strong> 0&ndash;10 retrieval; 10&ndash;25 pseudocode session 1; 25&ndash;40 session 2; 40&ndash;55 session 3; 55&ndash;70 transmission methods; 70&ndash;85 packets; 85&ndash;105 error checks; 105&ndash;110 encryption; 110&ndash;130 exam practice and exit check; 130&ndash;135 homework setup.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 780 132" role="img" aria-labelledby="lesson-flow-title lesson-flow-desc" style="display:block;width:100%;height:auto">
+      <title id="lesson-flow-title">The extended 135-minute lesson sequence</title>
+      <desc id="lesson-flow-desc">Ten minutes of retrieval, three fifteen-minute pseudocode sessions, fifty-five minutes on data transmission, twenty minutes for exam practice and exit check, and five minutes to set homework.</desc>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="16" y="18" width="142" height="50" rx="6" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="87" y="40" fill="#17223b" font-size="14" font-weight="700">10 min</text>
+        <text x="87" y="57" fill="#4b5670" font-size="11">Retrieval</text>
+        <rect x="170" y="18" width="142" height="50" rx="6" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="241" y="40" fill="#17223b" font-size="14" font-weight="700">45 min</text>
+        <text x="241" y="57" fill="#4b5670" font-size="11">Pseudocode 1&ndash;3</text>
+        <rect x="324" y="18" width="142" height="50" rx="6" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="395" y="40" fill="#17223b" font-size="14" font-weight="700">55 min</text>
+        <text x="395" y="57" fill="#4b5670" font-size="11">Data transmission</text>
+        <rect x="478" y="18" width="142" height="50" rx="6" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="549" y="40" fill="#17223b" font-size="14" font-weight="700">20 min</text>
+        <text x="549" y="57" fill="#4b5670" font-size="11">Practice and exit</text>
+        <rect x="632" y="18" width="132" height="50" rx="6" fill="#f5e1dc" stroke="#873326"></rect>
+        <text x="698" y="40" fill="#17223b" font-size="14" font-weight="700">5 min</text>
+        <text x="698" y="57" fill="#4b5670" font-size="11">Homework</text>
+      </g>
+      <text x="390" y="103" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">One extended lesson: 135 minutes in total</text>
+    </svg>
+    <figcaption class="small">The three pseudocode foundations each receive a full 15-minute practice block.</figcaption>
+  </figure>
+</section>
+
+<nav class="grid" aria-label="Lesson sections">
+  <a href="#recall"><b>01</b>Recall</a>
+  <a href="#pseudocode"><b>02</b>Pseudocode</a>
+  <a href="#methods"><b>03</b>Transmission</a>
+  <a href="#packets"><b>04</b>Packets</a>
+  <a href="#parity"><b>05</b>Parity</a>
+  <a href="#checks"><b>06</b>Other checks</a>
+  <a href="#arq"><b>07</b>ARQ</a>
+  <a href="#encryption"><b>08</b>Encryption</a>
+  <a href="#exam-practice"><b>09</b>Exam practice</a>
+  <a href="#exit"><b>10</b>Exit check</a>
+  <a href="#homework"><b>11</b>Homework</a>
+</nav>
+
+<section class="card" id="recall">
+  <div class="kicker">01 &middot; Retrieval</div>
+  <h2>Bring earlier learning back</h2>
+  <p class="sub">Try these from memory before reading the explanations.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 112" role="img" aria-labelledby="recall-figure-title recall-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="recall-figure-title">From binary digits to hexadecimal</title>
+      <desc id="recall-figure-desc">Group binary digits into nibbles of four bits, starting at the right, then convert each group to one hexadecimal digit.</desc>
+      <text x="24" y="28" fill="#80510c" font-family="system-ui, sans-serif" font-size="15" font-weight="700">BINARY</text>
+      <g fill="#fff" stroke="#a76813" stroke-width="2">
+        <rect x="24" y="42" width="38" height="42" rx="5"></rect><rect x="66" y="42" width="38" height="42" rx="5"></rect>
+        <rect x="108" y="42" width="38" height="42" rx="5"></rect><rect x="150" y="42" width="38" height="42" rx="5"></rect>
+        <rect x="206" y="42" width="38" height="42" rx="5"></rect><rect x="248" y="42" width="38" height="42" rx="5"></rect>
+        <rect x="290" y="42" width="38" height="42" rx="5"></rect><rect x="332" y="42" width="38" height="42" rx="5"></rect>
+      </g>
+      <path d="M24 91 v7 h164 v-7 M206 91 v7 h164 v-7" fill="none" stroke="#80510c" stroke-width="2"></path>
+      <text x="100" y="110" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">4 bits</text>
+      <text x="288" y="110" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">4 bits</text>
+      <path d="M394 63 H478" stroke="#80510c" stroke-width="2" marker-end="url(#recall-arrow)"></path>
+      <defs><marker id="recall-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <text x="438" y="49" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">convert each</text>
+      <text x="524" y="28" fill="#80510c" font-family="system-ui, sans-serif" font-size="15" font-weight="700">HEXADECIMAL</text>
+      <rect x="524" y="42" width="70" height="42" rx="5" fill="#e1eee6" stroke="#285b3b" stroke-width="2"></rect>
+      <rect x="604" y="42" width="70" height="42" rx="5" fill="#e1eee6" stroke="#285b3b" stroke-width="2"></rect>
+      <text x="559" y="69" fill="#17223b" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">digit</text>
+      <text x="639" y="69" fill="#17223b" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">digit</text>
+    </svg>
+    <figcaption class="small">For binary-to-hexadecimal conversion, make four-bit groups from the right; pad the left group with zeroes if needed.</figcaption>
+  </figure>
+  <div class="task"><strong>Three quick questions</strong>
+    <ol>
+      <li>Convert <code>10110101</code><sub>2</sub> to denary.</li>
+      <li>Convert <code>6C</code><sub>16</sub> to 8-bit binary.</li>
+      <li>Convert <code>11100011</code><sub>2</sub> to hexadecimal. Which end do you start grouping from?</li>
+    </ol>
+    <label for="recall-work">Your answers and working</label><textarea id="recall-work" rows="4"></textarea>
+    <details><summary>Reveal recall answers</summary>
+      <ol><li><b>181</b> = 128 + 32 + 16 + 4 + 1.</li><li><b><code>01101100</code></b>: 6 = <code>0110</code>, C = <code>1100</code>.</li><li><b><code>E3</code></b><sub>16</sub>; group into nibbles from the right: <code>1110 0011</code>.</li></ol>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="pseudocode">
+  <div class="kicker">02 &middot; Pseudocode foundations</div>
+  <h2>Three short sessions: trace, assign, explain</h2>
+  <p>These three 15-minute modules revisit accumulator tracing, declarations and assignment, then sequence and expressions. They build on the first two lessons and prepare you to follow algorithms in the Paper 2 pseudocode style.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 140" role="img" aria-labelledby="pseudocode-figure-title pseudocode-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="pseudocode-figure-title">From declared variables to a traceable output</title>
+      <desc id="pseudocode-figure-desc">Declare data, input starting values, process statements in order while tracking changes, then output the result.</desc>
+      <defs><marker id="pseudocode-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="14" y="30" width="156" height="62" rx="8" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="92" y="55" fill="#80510c" font-size="12" font-weight="700">DECLARE</text><text x="92" y="75" fill="#17223b" font-size="13">name and type</text>
+        <rect x="206" y="30" width="156" height="62" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="284" y="55" fill="#80510c" font-size="12" font-weight="700">INPUT</text><text x="284" y="75" fill="#17223b" font-size="13">starting values</text>
+        <rect x="398" y="30" width="156" height="62" rx="8" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="476" y="55" fill="#285b3b" font-size="12" font-weight="700">PROCESS</text><text x="476" y="75" fill="#17223b" font-size="13">update and trace</text>
+        <rect x="590" y="30" width="156" height="62" rx="8" fill="#f5e1dc" stroke="#873326"></rect>
+        <text x="668" y="55" fill="#873326" font-size="12" font-weight="700">OUTPUT</text><text x="668" y="75" fill="#17223b" font-size="13">final result</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#pseudocode-arrow)">
+        <line x1="171" y1="61" x2="197" y2="61"></line><line x1="363" y1="61" x2="389" y2="61"></line>
+        <line x1="555" y1="61" x2="581" y2="61"></line>
+      </g>
+      <text x="380" y="120" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">For every assignment, record the old value and the new value.</text>
+    </svg>
+    <figcaption class="small">Keep the algorithm's state visible: inputs → ordered statements → updated variables → output.</figcaption>
+  </figure>
+
+  <div class="task">
+    <strong>Session 1 of 3 &middot; Trace changing variables and an accumulator &middot; 15 minutes</strong>
+    <p><b>Theory:</b> An assignment replaces the variable&rsquo;s previous value. An accumulator keeps a running total: initialise it before the loop, then update and record it on every pass.</p>
+    <p><b>Worked example:</b> <code>Total</code> starts at 0. Each pass adds the current <code>Count</code>.</p>
+<pre><code>DECLARE Total : INTEGER
+DECLARE Count : INTEGER
+Total &larr; 0
+FOR Count &larr; 1 TO 3
+  Total &larr; Total + Count
+NEXT Count
+OUTPUT Total</code></pre>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Count</th><th scope="col">Total before</th><th scope="col">Total after</th></tr></thead><tbody>
+      <tr><td>1</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>3</td></tr><tr><td>3</td><td>3</td><td>6</td></tr>
+    </tbody></table></div>
+    <p><b>Independent practice:</b> Start with <code>Total</code> equal to 5. Add 2 on each pass from <code>Step</code> 1 to 3. What is output? Show each update.</p>
+    <label for="pseudo-session-1">Your trace and output</label><textarea id="pseudo-session-1" rows="3"></textarea>
+    <details><summary>Reveal session 1 answer</summary>
+      <p>The successive values are 7, 9 and 11. The output is <b>11</b>.</p>
+    </details>
+  </div>
+
+  <div class="task">
+    <strong>Session 2 of 3 &middot; Declarations, input, output and assignment &middot; 15 minutes</strong>
+    <p><b>Theory:</b> A declaration gives a variable a name and data type. <code>INPUT</code> obtains a value; <code>&larr;</code> assigns or updates a value; <code>OUTPUT</code> displays a value. The right-hand expression is evaluated before the variable changes.</p>
+    <p><b>Worked example:</b> Input the dimensions of a rectangle and calculate its area.</p>
+<pre><code>DECLARE Width : INTEGER
+DECLARE Height : INTEGER
+DECLARE Area : INTEGER
+INPUT Width
+INPUT Height
+Area &larr; Width * Height
+OUTPUT Area</code></pre>
+    <p>For inputs 4 and 3, <code>Area</code> becomes 12 and the algorithm outputs 12.</p>
+    <p><b>Independent practice:</b> Input a number of minutes, convert it to seconds and output the result.</p>
+    <label for="pseudo-session-2">Your pseudocode and an example output</label><textarea id="pseudo-session-2" rows="4"></textarea>
+    <details><summary>Reveal session 2 answer</summary>
+<pre><code>DECLARE Minutes : INTEGER
+DECLARE Seconds : INTEGER
+INPUT Minutes
+Seconds &larr; Minutes * 60
+OUTPUT Seconds</code></pre>
+      <p>For 4 minutes, the output is <b>240</b>.</p>
+    </details>
+  </div>
+
+  <div class="task">
+    <strong>Session 3 of 3 &middot; Sequence, expressions and trace tables &middot; 15 minutes</strong>
+    <p><b>Theory:</b> Statements run in order, and each expression uses the values currently stored in its variables. Use parentheses to make grouped calculations clear. A trace table records the value after each assignment.</p>
+    <p><b>Worked example:</b> Calculate transmission time from payload and packet-header sizes, then divide by the transmission rate.</p>
+    <p>The expression <code>Time &larr; (Payload + Header) / Rate</code> can be split into two assignments so the intermediate value is easy to trace.</p>
+<pre><code>DECLARE Payload : INTEGER
+DECLARE Header : INTEGER
+DECLARE Rate : INTEGER
+DECLARE TotalBits : INTEGER
+DECLARE Time : INTEGER
+Payload &larr; 24000
+Header &larr; 3000
+Rate &larr; 9000
+TotalBits &larr; Payload + Header
+Time &larr; TotalBits / Rate
+OUTPUT Time</code></pre>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Variable updated</th><th scope="col">Value</th><th scope="col">Reason</th></tr></thead><tbody>
+      <tr><td>Payload</td><td>24000</td><td>Given payload size in bits</td></tr><tr><td>Header</td><td>3000</td><td>Given header size in bits</td></tr>
+      <tr><td>Rate</td><td>9000</td><td>Given rate in bits per second</td></tr><tr><td>TotalBits</td><td>27000</td><td>24000 + 3000</td></tr>
+      <tr><td>Time</td><td>3</td><td>27000 / 9000 seconds</td></tr>
+    </tbody></table></div>
+    <p><b>Independent practice:</b> A payload is 32000 bits, its header is 4000 bits, and the rate is 9000 bits per second. Write the ordered assignments, show the trace-table values and find the transmission time.</p>
+    <label for="pseudo-session-3">Your trace and output</label><textarea id="pseudo-session-3" rows="5"></textarea>
+    <details><summary>Reveal session 3 answer</summary>
+<pre><code>TotalBits &larr; 32000 + 4000
+Time &larr; TotalBits / 9000
+OUTPUT Time</code></pre>
+      <p><code>TotalBits</code> is 36000 and <code>Time</code> is 4 seconds. The output is <b>4</b>.</p>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="methods">
+  <div class="kicker">03 &middot; How bits move</div>
+  <h2>Transmission has two separate choices</h2>
+  <p>A communication method describes <em>how</em> bits travel; a direction mode describes <em>which way</em> data can travel. Do not mix these classifications.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 330" role="img" aria-labelledby="transmission-figure-title transmission-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="transmission-figure-title">Serial and parallel data transmission</title>
+      <desc id="transmission-figure-desc">Serial sends bits one after another along one channel. Parallel sends several bits simultaneously along separate channels.</desc>
+      <defs>
+        <marker id="transmission-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+          <path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path>
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="752" height="322" rx="10" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+      <text x="24" y="34" fill="#80510c" font-family="system-ui, sans-serif" font-size="17" font-weight="700">SERIAL | one channel</text>
+      <rect x="24" y="56" width="112" height="48" rx="6" fill="#f7ecd5" stroke="#a76813"></rect>
+      <text x="80" y="86" text-anchor="middle" fill="#17223b" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Sender</text>
+      <rect x="624" y="56" width="112" height="48" rx="6" fill="#f7ecd5" stroke="#a76813"></rect>
+      <text x="680" y="86" text-anchor="middle" fill="#17223b" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Receiver</text>
+      <line x1="136" y1="80" x2="615" y2="80" stroke="#80510c" stroke-width="2" marker-end="url(#transmission-arrow)"></line>
+      <g fill="#fff" stroke="#a76813" stroke-width="2">
+        <circle cx="230" cy="80" r="20"></circle><circle cx="330" cy="80" r="20"></circle>
+        <circle cx="430" cy="80" r="20"></circle><circle cx="530" cy="80" r="20"></circle>
+      </g>
+      <g fill="#17223b" font-family="Consolas, monospace" font-size="17" font-weight="700" text-anchor="middle">
+        <text x="230" y="86">1</text><text x="330" y="86">0</text>
+        <text x="430" y="86">1</text><text x="530" y="86">1</text>
+      </g>
+      <text x="380" y="126" text-anchor="middle" fill="#4b5670" font-family="system-ui, sans-serif" font-size="14">Bits travel one after another</text>
+      <line x1="20" y1="146" x2="740" y2="146" stroke="#d8d1bc"></line>
+      <text x="24" y="176" fill="#80510c" font-family="system-ui, sans-serif" font-size="17" font-weight="700">PARALLEL | separate channels</text>
+      <rect x="24" y="211" width="112" height="72" rx="6" fill="#f7ecd5" stroke="#a76813"></rect>
+      <text x="80" y="253" text-anchor="middle" fill="#17223b" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Sender</text>
+      <rect x="624" y="211" width="112" height="72" rx="6" fill="#f7ecd5" stroke="#a76813"></rect>
+      <text x="680" y="253" text-anchor="middle" fill="#17223b" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Receiver</text>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#transmission-arrow)">
+        <line x1="136" y1="224" x2="615" y2="224"></line><line x1="136" y1="242" x2="615" y2="242"></line>
+        <line x1="136" y1="260" x2="615" y2="260"></line><line x1="136" y1="278" x2="615" y2="278"></line>
+      </g>
+      <g fill="#fff" stroke="#a76813" stroke-width="2">
+        <rect x="270" y="215" width="36" height="18" rx="4"></rect><rect x="270" y="233" width="36" height="18" rx="4"></rect>
+        <rect x="270" y="251" width="36" height="18" rx="4"></rect><rect x="270" y="269" width="36" height="18" rx="4"></rect>
+      </g>
+      <g fill="#17223b" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">
+        <text x="288" y="229">1</text><text x="288" y="247">0</text>
+        <text x="288" y="265">1</text><text x="288" y="283">1</text>
+      </g>
+      <text x="432" y="307" text-anchor="middle" fill="#4b5670" font-family="system-ui, sans-serif" font-size="14">Several bits travel at the same time</text>
+    </svg>
+    <figcaption class="small">In the example, both methods carry the same four-bit value (<code>1011</code>); the difference is whether bits travel in sequence or simultaneously.</figcaption>
+  </figure>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Choice</th><th scope="col">Meaning</th><th scope="col">Useful comparison</th></tr></thead><tbody>
+    <tr><td><b>Serial</b></td><td>Bits are sent one after another along a channel.</td><td>Fewer data paths are needed; it avoids keeping several parallel bits synchronised over a longer link.</td></tr>
+    <tr><td><b>Parallel</b></td><td>Several bits are sent at the same time along separate channels.</td><td>Can transfer more bits at once over a short distance; timing differences between wires (skew) can cause bits to arrive at different times.</td></tr>
+    <tr><td><b>Simplex</b></td><td>Data travels in one direction only.</td><td>A receiver does not send data back over that link.</td></tr>
+    <tr><td><b>Half-duplex</b></td><td>Data can travel in both directions, but not at the same time.</td><td>Walkie-talkies: users take turns.</td></tr>
+    <tr><td><b>Full-duplex</b></td><td>Data can travel in both directions at the same time.</td><td>Both ends can transmit simultaneously.</td></tr>
+  </tbody></table></div>
+  <p><b>USB</b> is a serial interface used to connect devices. It standardises connections, can allow hot-swapping and can carry power as well as data. A suitable method depends on the distance, data volume, equipment and whether replies are needed.</p>
+  <div class="note good"><strong>Exam tip: link the reason to the scenario</strong>For parallel transmission, connect simultaneous bits to faster transfer, then consider short distance and reduced skew. For serial, connect sending bits in sequence to fewer paths and more reliable timing over longer distances. Do not claim that one method is always faster in every real-world system.</div>
+  <div class="task"><strong>Try it</strong>A sensor sends readings to a nearby controller, and the controller can send instructions back but only when the sensor is not sending. Name the direction mode. Why might parallel transmission suit a large transfer over this short link?
+    <label for="methods-work">Your explanation</label><textarea id="methods-work" rows="3"></textarea>
+    <details><summary>Reveal a possible answer</summary><p><b>Half-duplex.</b> Data can travel both ways, but only one direction at a time. Parallel could transfer several bits at once; the short link makes timing skew less likely to be a problem.</p></details>
+  </div>
+</section>
+
+<section class="card" id="packets">
+  <div class="kicker">04 &middot; Packet switching</div>
+  <h2>Divide, route and reassemble</h2>
+  <p>A large message can be divided into smaller units called <b>packets</b>. Each packet carries part of the original data. A packet commonly contains:</p>
+  <ul>
+    <li><b>Header:</b> control information such as the sender/source address, destination address and packet sequence number.</li>
+    <li><b>Payload:</b> the section of the original message being carried.</li>
+    <li><b>Trailer:</b> end-of-packet or error-checking information, depending on the protocol.</li>
+  </ul>
+  <p><b>Packet switching</b> allows packets to travel across a network, potentially along different routes. <b>Routers</b> examine addressing information and forward packets towards their destinations. At the receiver, sequence numbers help put packets back in order; missing or damaged packets can be requested again.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 190" role="img" aria-labelledby="packet-figure-title packet-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="packet-figure-title">Packet structure and reassembly</title>
+      <desc id="packet-figure-desc">A packet contains a header, payload and trailer. Sequence numbers let the receiver reorder packets that arrive out of order.</desc>
+      <text x="24" y="25" fill="#80510c" font-family="system-ui, sans-serif" font-size="15" font-weight="700">ONE DATA PACKET</text>
+      <rect x="24" y="38" width="712" height="62" rx="7" fill="#fff" stroke="#a76813" stroke-width="2"></rect>
+      <rect x="24" y="38" width="230" height="62" rx="7" fill="#f7ecd5" stroke="#a76813"></rect>
+      <rect x="254" y="38" width="360" height="62" fill="#e1eee6" stroke="#285b3b"></rect>
+      <rect x="614" y="38" width="122" height="62" rx="7" fill="#f5e1dc" stroke="#873326"></rect>
+      <g fill="#17223b" font-family="system-ui, sans-serif" text-anchor="middle">
+        <text x="139" y="63" font-size="15" font-weight="700">HEADER</text><text x="139" y="84" font-size="12">addresses + sequence no.</text>
+        <text x="434" y="74" font-size="16" font-weight="700">PAYLOAD</text>
+        <text x="675" y="74" font-size="15" font-weight="700">TRAILER</text>
+      </g>
+      <text x="24" y="128" fill="#4b5670" font-family="system-ui, sans-serif" font-size="13">Packets may arrive out of order:</text>
+      <g font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle">
+        <rect x="226" y="111" width="74" height="34" rx="5" fill="#f7ecd5" stroke="#a76813"></rect><text x="263" y="133" fill="#17223b">packet 3</text>
+        <rect x="308" y="111" width="74" height="34" rx="5" fill="#f7ecd5" stroke="#a76813"></rect><text x="345" y="133" fill="#17223b">packet 1</text>
+        <rect x="390" y="111" width="74" height="34" rx="5" fill="#f7ecd5" stroke="#a76813"></rect><text x="427" y="133" fill="#17223b">packet 2</text>
+      </g>
+      <path d="M480 128 H535" stroke="#80510c" stroke-width="2" marker-end="url(#packet-arrow)"></path>
+      <defs><marker id="packet-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <text x="558" y="123" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12">reorder by</text>
+      <text x="558" y="141" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12">sequence no.</text>
+      <g font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle">
+        <rect x="636" y="111" width="32" height="34" rx="5" fill="#e1eee6" stroke="#285b3b"></rect><text x="652" y="133" fill="#17223b">1</text>
+        <rect x="674" y="111" width="32" height="34" rx="5" fill="#e1eee6" stroke="#285b3b"></rect><text x="690" y="133" fill="#17223b">2</text>
+        <rect x="712" y="111" width="32" height="34" rx="5" fill="#e1eee6" stroke="#285b3b"></rect><text x="728" y="133" fill="#17223b">3</text>
+      </g>
+    </svg>
+    <figcaption class="small">Routers forward packets; the receiver uses sequence numbers to restore the payload order.</figcaption>
+  </figure>
+  <div class="note"><strong>Trade-off</strong>Sharing network links and retransmitting only missing or damaged packets can make communication flexible. Packets also need headers, and the receiver must handle out-of-order arrival and reassembly.</div>
+  <div class="task"><strong>Worked example</strong>Three packets arrive in the order <code>3, 1, 2</code>. Packet 1&rsquo;s payload is <code>RED</code>, packet 2&rsquo;s is <code>FOX</code>, and packet 3&rsquo;s is <code>JUMPS</code>. Reassemble the message.
+    <label for="packets-work">Your working</label><textarea id="packets-work" rows="2"></textarea>
+    <details><summary>Reveal answer</summary><p>Use the sequence numbers to order the payloads <code>RED</code>, <code>FOX</code>, <code>JUMPS</code>. The reassembled data is <b>REDFOXJUMPS</b>.</p></details>
+  </div>
+  <div class="note good"><strong>Exam tip: name each packet part precisely</strong>For a packet-structure question, give the three section names and one valid detail carried by the header, such as a destination address or packet number. Do not describe the whole internet journey when asked only for packet structure.</div>
+</section>
+
+<section class="card" id="parity">
+  <div class="kicker">05 &middot; Detecting changes</div>
+  <h2>Parity: a count that travels with the data</h2>
+  <p>Noise or interference can cause bits to be changed, lost or added during transmission. A <b>parity bit</b> is an extra bit chosen so that the total number of 1s in a checked group follows a rule:</p>
+  <ul>
+    <li><b>Even parity:</b> total number of 1s, including the parity bit, is even.</li>
+    <li><b>Odd parity:</b> total number of 1s, including the parity bit, is odd.</li>
+  </ul>
+  <h3>Worked example: even parity</h3>
+  <p>For data <code>1011001</code>, count four 1s. Four is already even, so append <code>0</code>: <code>1011001 0</code>. If the data had five 1s, the parity bit would be <code>1</code> to make six.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 168" role="img" aria-labelledby="parity-figure-title parity-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="parity-figure-title">Even and odd parity example</title>
+      <desc id="parity-figure-desc">The data 1011001 contains four ones. Append zero for even parity or one for odd parity.</desc>
+      <text x="24" y="25" fill="#80510c" font-family="system-ui, sans-serif" font-size="15" font-weight="700">DATA BITS: 1011001  |  FOUR ONES</text>
+      <g fill="#fff" stroke="#a76813" stroke-width="2" font-family="Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">
+        <rect x="24" y="37" width="38" height="38" rx="5"></rect><rect x="66" y="37" width="38" height="38" rx="5"></rect>
+        <rect x="108" y="37" width="38" height="38" rx="5"></rect><rect x="150" y="37" width="38" height="38" rx="5"></rect>
+        <rect x="192" y="37" width="38" height="38" rx="5"></rect><rect x="234" y="37" width="38" height="38" rx="5"></rect>
+        <rect x="276" y="37" width="38" height="38" rx="5"></rect>
+      </g>
+      <g fill="#17223b" font-family="Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">
+        <text x="43" y="62">1</text><text x="85" y="62">0</text><text x="127" y="62">1</text><text x="169" y="62">1</text>
+        <text x="211" y="62">0</text><text x="253" y="62">0</text><text x="295" y="62">1</text>
+      </g>
+      <text x="360" y="60" fill="#4b5670" font-family="system-ui, sans-serif" font-size="14">add one check bit</text>
+      <rect x="24" y="91" width="330" height="54" rx="7" fill="#e1eee6" stroke="#285b3b"></rect>
+      <rect x="366" y="91" width="370" height="54" rx="7" fill="#f7ecd5" stroke="#a76813"></rect>
+      <text x="42" y="114" fill="#285b3b" font-family="system-ui, sans-serif" font-size="13" font-weight="700">EVEN PARITY</text>
+      <text x="42" y="134" fill="#17223b" font-family="system-ui, sans-serif" font-size="13">append 0  |  4 ones total</text>
+      <text x="384" y="114" fill="#80510c" font-family="system-ui, sans-serif" font-size="13" font-weight="700">ODD PARITY</text>
+      <text x="384" y="134" fill="#17223b" font-family="system-ui, sans-serif" font-size="13">append 1  |  5 ones total</text>
+    </svg>
+    <figcaption class="small">The check bit is selected so the total count, including that bit, follows the chosen parity rule.</figcaption>
+  </figure>
+  <div class="note warn"><strong>Limits matter</strong>A parity mismatch shows that an error was detected, but a single parity bit cannot identify which bit changed. An even number of flips in a checked group can leave parity unchanged, so a passing check does not prove that the data is correct.</div>
+  <div class="task"><strong>Try it</strong>(1) Append an odd parity bit to <code>1101010</code>. (2) A receiver gets <code>1101011 0</code>, where the last bit was sent as an even parity bit. Does the receiver detect an error?
+    <label for="parity-work">Your working</label><textarea id="parity-work" rows="4"></textarea>
+    <details><summary>Reveal answers</summary><p>(1) There are four 1s, so append <b>1</b> to make five. (2) The received group contains five 1s, which is not even, so <b>yes</b>, the even-parity check detects an error.</p></details>
+  </div>
+  <h3>Parity blocks: row and column checks</h3>
+  <p>Two-dimensional parity adds a check bit to every row and a bottom check row for each column. With even parity, if a <em>single</em> data bit changes, its row and column both fail; their intersection locates the changed bit.</p>
+<pre><code>          Data bits | Row check
+Row A        1 0 1  | 0
+Row B        0 1 1  | 0
+Row C        1 1 0  | 0
+Column       0 0 0  | 0
+checks</code></pre>
+  <p>If Row B&rsquo;s third data bit changes from 1 to 0, Row B now has an odd count and the third column has an odd count. Those two failed checks intersect at the changed bit.</p>
+  <div class="task"><strong>Try it</strong>In the block above, Row A&rsquo;s second data bit changes from 0 to 1. Which row and column fail their even-parity checks?
+    <label for="block-work">Your answer</label><textarea id="block-work" rows="2"></textarea>
+    <details><summary>Reveal answer</summary><p><b>Row A</b> and the <b>second data column</b> fail. Their intersection identifies the changed bit, assuming there was only one bit error.</p></details>
+  </div>
+  <div class="note good"><strong>Exam tip: show the parity count</strong>Write the number of 1s, state whether the total should be odd or even, then choose the bit that makes the rule true. For a received group, count <em>all</em> bits, including the parity bit.</div>
+</section>
+
+<section class="card" id="checks">
+  <div class="kicker">06 &middot; Other checks</div>
+  <h2>Checksum, echo check and check digit</h2>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Check</th><th scope="col">How it works</th><th scope="col">A limitation</th></tr></thead><tbody>
+    <tr><td><b>Checksum</b></td><td>Sender calculates a value from the data and sends it with the data. Receiver calculates it again and compares the values.</td><td>Different data can produce the same result; a match does not prove that no error occurred.</td></tr>
+    <tr><td><b>Echo check</b></td><td>Receiver sends the received data back. Sender compares the returned copy with the data originally sent.</td><td>The returned copy can itself be corrupted; the method requires a return transmission.</td></tr>
+    <tr><td><b>Check digit</b></td><td>An extra digit is calculated from an identifier. A system recalculates and compares it to detect some typing or scanning errors.</td><td>It detects some errors, not every possible incorrect entry.</td></tr>
+  </tbody></table></div>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 218" role="img" aria-labelledby="checks-figure-title checks-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="checks-figure-title">Three ways to check data</title>
+      <desc id="checks-figure-desc">A checksum compares calculated values, an echo check compares returned data with the original, and a check digit validates an identifier.</desc>
+      <g font-family="system-ui, sans-serif" fill="#17223b">
+        <rect x="18" y="15" width="724" height="54" rx="7" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="32" y="38" fill="#80510c" font-size="14" font-weight="700">CHECKSUM</text>
+        <text x="158" y="38" font-size="13">sender calculates value</text><path d="M315 43 H378" stroke="#80510c" stroke-width="2" marker-end="url(#checks-arrow)"></path>
+        <text x="394" y="38" font-size="13">receiver recalculates</text><path d="M540 43 H584" stroke="#80510c" stroke-width="2" marker-end="url(#checks-arrow)"></path>
+        <text x="600" y="38" font-size="13">compare</text>
+        <rect x="18" y="82" width="724" height="54" rx="7" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="32" y="105" fill="#80510c" font-size="14" font-weight="700">ECHO CHECK</text>
+        <text x="158" y="105" font-size="13">receiver returns data</text><path d="M314 111 H378" stroke="#80510c" stroke-width="2" marker-end="url(#checks-arrow)"></path>
+        <text x="394" y="105" font-size="13">sender has original</text><path d="M540 111 H584" stroke="#80510c" stroke-width="2" marker-end="url(#checks-arrow)"></path>
+        <text x="600" y="105" font-size="13">compare</text>
+        <rect x="18" y="149" width="724" height="54" rx="7" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="32" y="172" fill="#80510c" font-size="14" font-weight="700">CHECK DIGIT</text>
+        <text x="158" y="172" font-size="13">calculate from identifier</text><path d="M342 178 H404" stroke="#80510c" stroke-width="2" marker-end="url(#checks-arrow)"></path>
+        <text x="420" y="172" font-size="13">recalculate on entry</text><path d="M578 178 H614" stroke="#80510c" stroke-width="2" marker-end="url(#checks-arrow)"></path>
+        <text x="628" y="172" font-size="13">compare</text>
+      </g>
+      <defs><marker id="checks-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+    </svg>
+    <figcaption class="small">Each method compares a check value or copy; none guarantees that every possible error is detected.</figcaption>
+  </figure>
+  <h3>Worked example: a simple checksum</h3>
+  <p>For this illustration only, add three data values: <code>12 + 25 + 9 = 46</code>. Send 46 as the checksum. The receiver adds the received values and compares its result with 46. If the received values total 47, there is a mismatch. A different set of changes might still total 46, so this simple check can miss some errors.</p>
+  <h3>Worked example: a check digit</h3>
+  <p>Under a simple illustrative rule, append a digit so the total is a multiple of 10. For <code>2 4 7</code>, the sum is 13; append <code>7</code> to make 20. Real check-digit systems can use more complex rules.</p>
+  <div class="note warn"><strong>Keep the purposes separate</strong>These are checks for some accidental errors, not encryption and not proof of who sent the data.</div>
+  <div class="task"><strong>Try it</strong>Using the simple checksum rule above, what checksum goes with <code>14, 8, 11</code>? In an echo check, which two versions of the data are compared?
+    <label for="checks-work">Your working</label><textarea id="checks-work" rows="3"></textarea>
+    <details><summary>Reveal answers</summary><p><code>14 + 8 + 11 = <b>33</b></code>. The sender compares the <b>returned data</b> with the <b>original data sent</b>.</p></details>
+  </div>
+</section>
+
+<section class="card" id="arq">
+  <div class="kicker">07 &middot; Requesting another copy</div>
+  <h2>Positive automatic repeat query (ARQ)</h2>
+  <p>ARQ combines an error check with acknowledgements and a timer to support retransmission. In <b>positive ARQ</b>, the receiver sends a positive acknowledgement (ACK) when a packet passes its check. The sender waits for that ACK before continuing with the next packet.</p>
+  <ol>
+    <li>Sender adds the agreed error-checking data and transmits a packet; it starts a timer.</li>
+    <li>Receiver checks the packet. If the check passes, it sends an ACK.</li>
+    <li>Sender receives the ACK, stops the timer and sends the next packet.</li>
+    <li>If the check fails, or the ACK does not arrive before timeout, the sender does not treat the packet as confirmed and retransmits it.</li>
+  </ol>
+  <p>The ACK can be missing because the data or the acknowledgement was lost. Retransmission is therefore needed even when the sender cannot tell exactly which part failed.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 192" role="img" aria-labelledby="arq-figure-title arq-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="arq-figure-title">Positive ARQ acknowledgement and retry</title>
+      <desc id="arq-figure-desc">The sender transmits a packet and starts a timer. The receiver checks it and sends an acknowledgement if it passes. If no acknowledgement arrives before timeout, the sender retries.</desc>
+      <rect x="20" y="30" width="118" height="48" rx="7" fill="#f7ecd5" stroke="#a76813"></rect>
+      <text x="79" y="59" fill="#17223b" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Sender</text>
+      <rect x="622" y="30" width="118" height="48" rx="7" fill="#e1eee6" stroke="#285b3b"></rect>
+      <text x="681" y="59" fill="#17223b" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Receiver</text>
+      <line x1="140" y1="43" x2="615" y2="43" stroke="#80510c" stroke-width="2" marker-end="url(#arq-arrow)"></line>
+      <text x="378" y="35" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">packet + start timer</text>
+      <line x1="615" y1="68" x2="140" y2="68" stroke="#285b3b" stroke-width="2" marker-end="url(#arq-arrow-green)"></line>
+      <text x="378" y="86" fill="#285b3b" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">ACK if error check passes</text>
+      <rect x="177" y="112" width="180" height="48" rx="7" fill="#f5e1dc" stroke="#873326"></rect>
+      <text x="267" y="132" fill="#873326" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">No ACK before timeout</text>
+      <text x="267" y="150" fill="#17223b" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">packet or ACK may be lost</text>
+      <path d="M360 136 H420" stroke="#80510c" stroke-width="2" marker-end="url(#arq-arrow)"></path>
+      <rect x="430" y="112" width="180" height="48" rx="7" fill="#f7ecd5" stroke="#a76813"></rect>
+      <text x="520" y="141" fill="#17223b" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Retransmit packet</text>
+      <defs>
+        <marker id="arq-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker>
+        <marker id="arq-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#285b3b"></path></marker>
+      </defs>
+    </svg>
+    <figcaption class="small">The sender uses the acknowledgement to confirm a successful check; its absence at timeout triggers a retry.</figcaption>
+  </figure>
+  <div class="note good"><strong>Exam tip: describe the sequence</strong>Include the check, ACK on a successful check, the timeout, and the resend when no ACK arrives. Avoid saying that positive ARQ necessarily sends a NAK: the positive acknowledgement is the confirmation, and its absence can trigger the resend.</div>
+  <div class="task"><strong>Try it</strong>A sender transmits a packet and receives no ACK before its timer expires. What should it do, and why can it not simply assume the packet arrived correctly?
+    <label for="arq-work">Your explanation</label><textarea id="arq-work" rows="3"></textarea>
+    <details><summary>Reveal a possible answer</summary><p>It retransmits the packet. The original packet or its ACK may have been lost, so without the ACK the sender has no confirmation that the receiver checked and accepted it.</p></details>
+  </div>
+</section>
+
+<section class="card" id="encryption">
+  <div class="kicker">08 &middot; Confidentiality</div>
+  <h2>Encryption protects privacy, not transmission accuracy</h2>
+  <p>Encryption transforms readable <b>plaintext</b> into <b>ciphertext</b> using an algorithm and key. A recipient uses the required key to decrypt the data. Encryption helps keep intercepted data confidential; parity and other checks instead detect some accidental changes.</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Keys used</th><th scope="col">Main consideration</th></tr></thead><tbody>
+    <tr><td><b>Symmetric</b></td><td>The same secret key encrypts and decrypts.</td><td>Sender and recipient must share the key securely.</td></tr>
+    <tr><td><b>Asymmetric</b></td><td>A related public key and private key are used. For confidentiality, encrypt with the recipient&rsquo;s public key; that recipient decrypts with their private key.</td><td>The public key can be shared, while the private key must be kept secret.</td></tr>
+  </tbody></table></div>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 184" role="img" aria-labelledby="encryption-figure-title encryption-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="encryption-figure-title">Asymmetric encryption for confidentiality</title>
+      <desc id="encryption-figure-desc">The sender encrypts plaintext with the recipient's public key. The recipient decrypts the ciphertext with their private key. A symmetric method uses the same shared secret key at both ends.</desc>
+      <text x="24" y="25" fill="#80510c" font-family="system-ui, sans-serif" font-size="14" font-weight="700">ASYMMETRIC: DIFFERENT KEYS</text>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="18" y="40" width="126" height="56" rx="7" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="81" y="64" fill="#17223b" font-size="13" font-weight="700">Plaintext</text><text x="81" y="82" fill="#4b5670" font-size="11">sender</text>
+        <rect x="174" y="40" width="150" height="56" rx="7" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="249" y="62" fill="#17223b" font-size="12" font-weight="700">Encrypt with</text><text x="249" y="80" fill="#17223b" font-size="12">recipient public key</text>
+        <rect x="354" y="40" width="110" height="56" rx="7" fill="#f5e1dc" stroke="#873326"></rect>
+        <text x="409" y="73" fill="#17223b" font-size="13" font-weight="700">Ciphertext</text>
+        <rect x="494" y="40" width="150" height="56" rx="7" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="569" y="62" fill="#17223b" font-size="12" font-weight="700">Decrypt with</text><text x="569" y="80" fill="#17223b" font-size="12">recipient private key</text>
+        <rect x="674" y="40" width="70" height="56" rx="7" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="709" y="73" fill="#17223b" font-size="12" font-weight="700">Plain</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#encryption-arrow)">
+        <line x1="144" y1="68" x2="166" y2="68"></line><line x1="324" y1="68" x2="346" y2="68"></line>
+        <line x1="464" y1="68" x2="486" y2="68"></line><line x1="644" y1="68" x2="666" y2="68"></line>
+      </g>
+      <rect x="18" y="119" width="726" height="45" rx="7" fill="#f7ecd5" stroke="#a76813"></rect>
+      <text x="36" y="147" fill="#80510c" font-family="system-ui, sans-serif" font-size="13" font-weight="700">SYMMETRIC</text>
+      <text x="150" y="147" fill="#17223b" font-family="system-ui, sans-serif" font-size="13">Sender and recipient use the same shared secret key to encrypt and decrypt.</text>
+      <defs><marker id="encryption-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+    </svg>
+    <figcaption class="small">Asymmetric encryption for confidentiality uses the recipient&rsquo;s public key to encrypt and their private key to decrypt.</figcaption>
+  </figure>
+  <div class="note warn"><strong>Avoid a common mix-up</strong>Encryption does not automatically repair an error, guarantee delivery, or prove that a sender is genuine. Match each technique to its purpose: encryption for confidentiality; error checking and ARQ for detecting/recovering from some transmission errors.</div>
+  <div class="task"><strong>Try it</strong>A message is encrypted using the recipient&rsquo;s public key. Which key is used to decrypt it? What is the purpose of encrypting it?
+    <label for="encryption-work">Your answers</label><textarea id="encryption-work" rows="3"></textarea>
+    <details><summary>Reveal answers</summary><p>The recipient uses their <b>private key</b> to decrypt. Encryption aims to keep the message <b>confidential</b> from people who intercept it.</p></details>
+  </div>
+</section>
+
+<section class="card" id="exam-practice">
+  <div class="kicker">09 &middot; Exam practice</div>
+  <h2>Use the theory in exam-style questions</h2>
+  <p>These are newly written practice questions based on the topic and question styles in the linked Cambridge papers; they are not copied question text. Try them closed-book first, then compare your answers with the mark-point guidance.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 138" role="img" aria-labelledby="exam-figure-title exam-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="exam-figure-title">A sequence for building exam answers</title>
+      <desc id="exam-figure-desc">Read the command word, recall accurate facts, apply them to the scenario, write distinct points, and check the number of marks.</desc>
+      <defs><marker id="exam-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="12" y="28" width="132" height="66" rx="8" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="78" y="55" fill="#80510c" font-size="11" font-weight="700">1</text><text x="78" y="75" fill="#17223b" font-size="13" font-weight="700">Command word</text>
+        <rect x="166" y="28" width="132" height="66" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="232" y="55" fill="#80510c" font-size="11" font-weight="700">2</text><text x="232" y="75" fill="#17223b" font-size="13" font-weight="700">Recall facts</text>
+        <rect x="320" y="28" width="132" height="66" rx="8" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="386" y="55" fill="#285b3b" font-size="11" font-weight="700">3</text><text x="386" y="75" fill="#17223b" font-size="13" font-weight="700">Apply to context</text>
+        <rect x="474" y="28" width="132" height="66" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="540" y="55" fill="#80510c" font-size="11" font-weight="700">4</text><text x="540" y="75" fill="#17223b" font-size="13" font-weight="700">Distinct points</text>
+        <rect x="628" y="28" width="120" height="66" rx="8" fill="#f5e1dc" stroke="#873326"></rect>
+        <text x="688" y="55" fill="#873326" font-size="11" font-weight="700">5</text><text x="688" y="75" fill="#17223b" font-size="13" font-weight="700">Check marks</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#exam-arrow)">
+        <line x1="145" y1="61" x2="158" y2="61"></line><line x1="299" y1="61" x2="312" y2="61"></line>
+        <line x1="453" y1="61" x2="466" y2="61"></line><line x1="607" y1="61" x2="620" y2="61"></line>
+      </g>
+      <text x="380" y="120" fill="#4b5670" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">For EXPLAIN, connect a fact to a reason or effect in the question scenario.</text>
+    </svg>
+    <figcaption class="small">Use the command word and mark allocation to shape the length and detail of each response.</figcaption>
+  </figure>
+  <div class="task"><strong>Practice A &middot; Packets and transmission &middot; 7 marks</strong>
+    <p>A school uploads a large file to a nearby server. Data is divided into packets.</p>
+    <ol>
+      <li>State the three parts of a packet and give one example of information carried in its header. (4)</li>
+      <li>Identify the network device that forwards packets towards their destination. (1)</li>
+      <li>Give one reason parallel transmission might suit this short, large transfer and one reason it might not suit a long cable. (2)</li>
+    </ol>
+    <p class="small">Skill link: adapted from Cambridge IGCSE 0478/11/M/J/24, Question 4, and 0478/01/SP/23, Question 2. See the <a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/">official Cambridge past-paper page</a>.</p>
+    <label for="exam-a-work">Your answers and working</label><textarea id="exam-a-work" rows="6"></textarea>
+    <details><summary>Reveal indicative mark points</summary><ol><li>Header, payload and trailer; a valid header detail is source address, destination address or packet number. (4 total)</li><li>Router. (1)</li><li>Several bits can be sent simultaneously / faster transfer; over a long link, timing skew between wires can make bits arrive at different times. (2)</li></ol></details>
+  </div>
+  <div class="task"><strong>Practice B &middot; Parity and positive ARQ &middot; 8 marks</strong>
+    <p>A network sends data groups using odd parity and positive ARQ.</p>
+    <ol>
+      <li>A 7-bit data value <code>1001101</code> is followed by one odd-parity bit. State the bit and show your count. (2)</li>
+      <li>Describe how the receiver checks the received group and how the sender knows it can continue to the next packet. (3)</li>
+      <li>Explain what the sender does if it receives no acknowledgement before timeout. (2)</li>
+      <li>State one limitation of a parity check. (1)</li>
+    </ol>
+    <p class="small">Skill link: adapted from Cambridge IGCSE 0478/11/M/J/24, Question 9(b), and 0478/01B/SP/23, Question 2. See the <a href="https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-computer-science-0478/past-papers/">official Cambridge past-paper page</a>.</p>
+    <label for="exam-b-work">Your answers and working</label><textarea id="exam-b-work" rows="7"></textarea>
+    <details><summary>Reveal indicative mark points</summary><ol><li>There are four 1s, so append <b>1</b> to make five, an odd total. (2)</li><li>Receiver counts the 1s including the parity bit; if odd parity is correct, it sends an ACK; sender receives the ACK before sending the next packet. (3)</li><li>Sender retransmits the packet after timeout / because no ACK confirms successful receipt. (2)</li><li>An even number of bit changes may go undetected, or parity does not locate the changed bit. (1)</li></ol></details>
+  </div>
+  <div class="note good"><strong>Exam tip: answer the command word</strong><b>State</b> or <b>identify</b> usually needs a concise fact. <b>Describe</b> needs the steps or features. <b>Explain</b> needs a reason linked to the scenario, often using &ldquo;because&rdquo; and an effect. For multi-mark explanations, develop distinct points rather than repeating the same idea.</div>
+</section>
+
+<section class="card" id="exit">
+  <div class="kicker">10 &middot; Independent check</div>
+  <h2>Explain, detect and recover</h2>
+  <p>Close earlier answers. Try these without notes; show the reasoning for each decision.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 118" role="img" aria-labelledby="exit-figure-title exit-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="exit-figure-title">Independent check routine</title>
+      <desc id="exit-figure-desc">Attempt the questions without notes, show working, reveal and compare answers, then choose one idea to review.</desc>
+      <defs><marker id="exit-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="20" y="24" width="156" height="56" rx="8" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="98" y="48" fill="#17223b" font-size="13" font-weight="700">Close notes</text><text x="98" y="67" fill="#4b5670" font-size="12">retrieve independently</text>
+        <rect x="208" y="24" width="156" height="56" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="286" y="48" fill="#17223b" font-size="13" font-weight="700">Show working</text><text x="286" y="67" fill="#4b5670" font-size="12">explain your reasoning</text>
+        <rect x="396" y="24" width="156" height="56" rx="8" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="474" y="48" fill="#17223b" font-size="13" font-weight="700">Reveal answers</text><text x="474" y="67" fill="#4b5670" font-size="12">compare after trying</text>
+        <rect x="584" y="24" width="156" height="56" rx="8" fill="#f5e1dc" stroke="#873326"></rect>
+        <text x="662" y="48" fill="#17223b" font-size="13" font-weight="700">Choose one review</text><text x="662" y="67" fill="#4b5670" font-size="12">note what to practise</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#exit-arrow)">
+        <line x1="177" y1="52" x2="199" y2="52"></line><line x1="365" y1="52" x2="387" y2="52"></line>
+        <line x1="553" y1="52" x2="575" y2="52"></line>
+      </g>
+    </svg>
+    <figcaption class="small">Keep the answers closed until you have attempted all four questions.</figcaption>
+  </figure>
+  <div class="task"><strong>Exit check &middot; 4 questions</strong>
+    <ol>
+      <li>Three packets arrive in order 2, 3, 1. Explain how the receiver rebuilds the original data. (2)</li>
+      <li>Append an even parity bit to <code>1010110</code>. (1)</li>
+      <li>Explain why two changed bits in one parity-checked group might not be detected. (2)</li>
+      <li>A packet check passes, but the sender receives no ACK before timeout. What happens next? (2)</li>
+    </ol>
+    <label for="exit-work">Your answers and working</label><textarea id="exit-work" rows="7"></textarea>
+    <details><summary>Reveal answers and next step</summary>
+      <ol><li>Receiver uses packet sequence numbers to put the packets in the order 1, 2, 3, then joins their payloads. (2)</li><li>The data has four 1s, so append <b>0</b> to keep an even total. (1)</li><li>Two flips change the number of 1s by an even amount, so the parity can still match. (2)</li><li>Sender retransmits after the timeout because there was no acknowledgement confirming receipt. (2)</li></ol>
+      <p>Score one mark for each complete point, up to 7. Note one idea to review before homework.</p>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="homework">
+  <div class="kicker">11 &middot; After the lesson</div>
+  <h2>Homework: exam-style transmission practice</h2>
+  <p>Complete the linked <a href="03-data-transmission-homework-practice.html">practice sheet</a>. It contains a timed set of exam-style tasks, space to show your reasoning when printed, and an answer guide to use after attempting the questions.</p>
+  <figure style="margin:1rem 0">
+    <svg viewBox="0 0 760 126" role="img" aria-labelledby="homework-figure-title homework-figure-desc" style="display:block;width:100%;height:auto">
+      <title id="homework-figure-title">How to use the homework practice sheet</title>
+      <desc id="homework-figure-desc">Attempt all seven tasks first, check the indicative answer guide, correct errors, then revisit the related past-paper questions if needed.</desc>
+      <defs><marker id="homework-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#80510c"></path></marker></defs>
+      <g font-family="system-ui, sans-serif" text-anchor="middle">
+        <rect x="20" y="26" width="164" height="56" rx="8" fill="#f7ecd5" stroke="#a76813"></rect>
+        <text x="102" y="50" fill="#17223b" font-size="13" font-weight="700">Attempt the tasks</text><text x="102" y="69" fill="#4b5670" font-size="12">show working</text>
+        <rect x="212" y="26" width="164" height="56" rx="8" fill="#fcfbf7" stroke="#d8d1bc"></rect>
+        <text x="294" y="50" fill="#17223b" font-size="13" font-weight="700">Check the guide</text><text x="294" y="69" fill="#4b5670" font-size="12">after attempting</text>
+        <rect x="404" y="26" width="164" height="56" rx="8" fill="#e1eee6" stroke="#285b3b"></rect>
+        <text x="486" y="50" fill="#17223b" font-size="13" font-weight="700">Correct errors</text><text x="486" y="69" fill="#4b5670" font-size="12">name the missed idea</text>
+        <rect x="596" y="26" width="164" height="56" rx="8" fill="#f5e1dc" stroke="#873326"></rect>
+        <text x="678" y="50" fill="#17223b" font-size="13" font-weight="700">Practise again</text><text x="678" y="69" fill="#4b5670" font-size="12">use linked papers</text>
+      </g>
+      <g stroke="#80510c" stroke-width="2" marker-end="url(#homework-arrow)">
+        <line x1="185" y1="54" x2="203" y2="54"></line><line x1="377" y1="54" x2="395" y2="54"></line>
+        <line x1="569" y1="54" x2="587" y2="54"></line>
+      </g>
+    </svg>
+    <figcaption class="small">Complete the attempt before using the answer guide or opening a past paper.</figcaption>
+  </figure>
+  <p>Use this checklist before finishing:</p>
+  <ul>
+    <li>Did you name packet sections and explain the packet-number purpose?</li>
+    <li>Did each parity answer count the data bits before choosing the check bit?</li>
+    <li>Did your ARQ explanation include an ACK, timeout and retransmission?</li>
+    <li>Did you distinguish confidentiality from error detection?</li>
+  </ul>
+  <p class="small">The tasks are adapted practice, not official mark-scheme answers. The linked sheet identifies the relevant Cambridge paper questions.</p>
+</section>
+
+<footer class="footer"><p>Next lesson: computer architecture.</p></footer>
+<section class="panel" aria-label="Keep your work">
+  <div class="note warn"><strong>Keep your work</strong>Typed answers are not saved or sent anywhere. Copy your work or print the page before closing or reloading it. Use the paper version if you prefer.</div>
+  <button class="button" type="button" onclick="window.print()">Print lesson / save as PDF</button>
+</section>
+</main>
+</body>
+</html>
